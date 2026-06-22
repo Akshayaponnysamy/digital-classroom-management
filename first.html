@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — EduCore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2e47;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-light: #dbeafe;
+    --teal: #0ea5e9;
+    --surface: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-mid: #334155;
+    --text-muted: #64748b;
+    --red: #ef4444;
+    --red-light: #fee2e2;
+    --green: #10b981;
+    --green-light: #d1fae5;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html, body { min-height: 100vh; font-family: var(--font-body); background: var(--surface); color: var(--text); }
+
+  .page-split {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ── LEFT PANEL ── */
+  .left-panel {
+    background: var(--navy);
+    padding: 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .panel-decoration {
+    position: absolute; top: -60px; right: -60px;
+    width: 320px; height: 320px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .panel-decoration-2 {
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .panel-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 1; }
+  .panel-logo-mark {
+    width: 36px; height: 36px; background: var(--accent); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  }
+  .panel-logo-text { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: white; }
+  .panel-body { position: relative; z-index: 1; }
+  .panel-body h2 {
+    font-family: var(--font-display); font-size: 36px; font-weight: 700;
+    color: white; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .panel-body h2 em { font-style: normal; color: var(--teal); }
+  .panel-body p { color: rgba(255,255,255,0.55); font-size: 15px; line-height: 1.7; max-width: 360px; margin-bottom: 40px; }
+  .panel-feature { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .panel-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(16,185,129,0.2); display: flex; align-items: center; justify-content: center;
+    color: var(--teal); font-size: 11px; flex-shrink: 0;
+  }
+  .panel-feature span { font-size: 14px; color: rgba(255,255,255,0.65); }
+  .panel-footer { position: relative; z-index: 1; }
+  .panel-footer p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* ── RIGHT PANEL ── */
+  .right-panel { display: flex; align-items: center; justify-content: center; padding: 48px; }
+  .login-box { width: 100%; max-width: 400px; }
+  .login-box h1 { font-family: var(--font-display); font-size: 26px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .login-box .subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; }
+  .login-box .subtitle a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .login-box .subtitle a:hover { text-decoration: underline; }
+
+  .form-field { margin-bottom: 20px; }
+  .form-field label { display: block; font-size: 13px; font-weight: 500; color: var(--text-mid); margin-bottom: 6px; }
+  .form-field input {
+    width: 100%; padding: 11px 14px; font-size: 14px; font-family: var(--font-body);
+    border: 1.5px solid var(--border); border-radius: 8px; background: white;
+    color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .form-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  .form-field input.error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
+  .field-error { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
+  .field-error.show { display: block; }
+
+  .password-wrapper { position: relative; }
+  .password-wrapper input { padding-right: 44px; }
+  .toggle-pw {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 16px;
+    display: flex; align-items: center;
+  }
+  .toggle-pw:hover { color: var(--text); }
+
+  .form-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .check-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+  .check-row span { font-size: 13px; color: var(--text-mid); }
+  .forgot-link { font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .forgot-link:hover { text-decoration: underline; }
+
+  .btn-submit {
+    width: 100%; padding: 12px; background: var(--accent); color: white; border: none;
+    border-radius: 8px; font-size: 15px; font-weight: 600; font-family: var(--font-body);
+    cursor: pointer; transition: background .15s, transform .1s;
+  }
+  .btn-submit:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { background: #93c5fd; cursor: not-allowed; transform: none; }
+
+  .success-msg {
+    background: var(--green-light); border: 1px solid #6ee7b7;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;
+    font-size: 13px; color: #065f46; display: none; align-items: center; gap: 8px;
+  }
+  .success-msg.show { display: flex; }
+
+  .error-msg {
+    background: var(--red-light); border: 1px solid #fca5a5;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;
+    font-size: 13px; color: #991b1b; display: none; align-items: center; gap: 8px;
+  }
+  .error-msg.show { display: flex; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .divider span { font-size: 12px; color: var(--text-muted); }
+
+  .register-cta { text-align: center; font-size: 13px; color: var(--text-muted); }
+  .register-cta a { color: var(--accent); font-weight: 500; text-decoration: none; }
+  .register-cta a:hover { text-decoration: underline; }
+
+  @media(max-width: 768px){
+    .page-split { grid-template-columns: 1fr; }
+    .left-panel { display: none; }
+    .right-panel { padding: 40px 24px; align-items: flex-start; padding-top: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-split">
+  <div class="left-panel">
+    <div class="panel-decoration"></div>
+    <div class="panel-decoration-2"></div>
+
+    <a class="panel-logo" href="index.html">
+      <div class="panel-logo-mark">E</div>
+      <span class="panel-logo-text">EduCore</span>
+    </a>
+
+    <div class="panel-body">
+      <h2>Welcome back to<br><em>your classroom</em></h2>
+      <p>Access attendance records, assignments, exams, and analytics — all in one secure platform built for CIT students and faculty.</p>
+      <div class="panel-feature">
+        <div class="panel-check">✓</div>
+        <span>Real-time attendance tracking</span>
+      </div>
+      <div class="panel-feature">
+        <div class="panel-check">✓</div>
+        <span>Assignment submission and grading</span>
+      </div>
+      <div class="panel-feature">
+        <div class="panel-check">✓</div>
+        <span>Online examinations and results</span>
+      </div>
+      <div class="panel-feature">
+        <div class="panel-check">✓</div>
+        <span>Performance analytics and reports</span>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <p>Coimbatore Institute of Technology — Academic Year 2025–26</p>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="login-box">
+      <h1>Sign in</h1>
+      <p class="subtitle">New to EduCore? <a href="register.html">Create an account</a></p>
+
+      <div class="success-msg" id="successMsg">
+        ✓ Login successful — redirecting...
+      </div>
+      <div class="error-msg" id="errorMsg">
+        ✗ <span id="errorText">Please check your details and try again.</span>
+      </div>
+
+      <form id="loginForm" onsubmit="return loginValidate()">
+        <div class="form-field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+          <div class="field-error" id="emailErr">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Your password" autocomplete="current-password" required>
+            <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">👁</button>
+          </div>
+          <div class="field-error" id="passErr">Password must be at least 8 characters with uppercase, lowercase, and a number.</div>
+        </div>
+
+        <div class="form-meta">
+          <label class="check-row">
+            <input type="checkbox" id="remember">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Sign in</button>
+      </form>
+
+      <div class="divider"><span>or</span></div>
+      <div class="register-cta">Don't have an account? <a href="register.html">Register here</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePassword(fieldId, btn) {
+  const inp = document.getElementById(fieldId);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁'; }
+}
+
+function loginValidate() {
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const emailErr = document.getElementById('emailErr');
+  const passErr = document.getElementById('passErr');
+  const successMsg = document.getElementById('successMsg');
+  const errorMsg = document.getElementById('errorMsg');
+  const submitBtn = document.getElementById('submitBtn');
+
+  let valid = true;
+
+  [emailErr, passErr].forEach(el => el.classList.remove('show'));
+  [email, password].forEach(el => el.classList.remove('error'));
+  successMsg.classList.remove('show');
+  errorMsg.classList.remove('show');
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+  if (!emailPattern.test(email.value.trim())) {
+    email.classList.add('error'); emailErr.classList.add('show'); valid = false;
+  }
+
+  const passPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}$/;
+  if (!passPattern.test(password.value)) {
+    password.classList.add('error'); passErr.classList.add('show'); valid = false;
+  }
+
+  if (!valid) return false;
+
+  submitBtn.textContent = 'Signing in…';
+  submitBtn.disabled = true;
+
+  setTimeout(() => {
+    successMsg.classList.add('show');
+    submitBtn.textContent = 'Sign in';
+    submitBtn.disabled = false;
+    setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+  }, 800);
+
+  return false;
+}
+</script>
+</body>
+</html>
