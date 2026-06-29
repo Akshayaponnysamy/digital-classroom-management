@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,165 +7,251 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --navy: #0d1b2a;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --accent-light: #dbeafe;
-    --teal: #0ea5e9;
-    --surface: #f8fafc;
-    --card: #ffffff;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --text-mid: #334155;
-    --text-muted: #64748b;
-    --red: #ef4444;
-    --red-light: #fee2e2;
-    --green: #10b981;
-    --green-light: #d1fae5;
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body { min-height: 100vh; font-family: var(--font-body); background: var(--surface); color: var(--text); }
+:root {
+  --navy: #0d1b2a;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #dbeafe;
+  --teal: #0ea5e9;
+  --surface: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-mid: #334155;
+  --text-muted: #64748b;
+  --red: #ef4444;
+  --red-light: #fee2e2;
+  --green: #10b981;
+  --green-light: #d1fae5;
+  --amber: #f59e0b;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
 
-  .page-wrap {
-    min-height: 100vh;
-    display: grid; grid-template-columns: 1fr 1fr;
-  }
+[data-theme="dark"] {
+  --surface: #0a0f1a;
+  --card: #111827;
+  --border: #1f2937;
+  --text: #f1f5f9;
+  --text-mid: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-light: #1e3a5f;
+  --green-light: #064e3b;
+  --red-light: #450a0a;
+}
 
-  /* ── LEFT ── */
-  .left-panel {
-    background: var(--navy); padding: 48px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    position: relative; overflow: hidden;
-  }
-  .circle-dec {
-    position: absolute; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.05);
-    pointer-events: none;
-  }
-  .c1 { width: 400px; height: 400px; top: -120px; right: -120px; }
-  .c2 { width: 280px; height: 280px; bottom: 40px; left: -80px; }
+html, body { min-height: 100vh; font-family: var(--font-body); background: var(--surface); color: var(--text); transition: background .3s, color .3s; }
 
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 1; }
-  .logo-mark {
-    width: 36px; height: 36px; background: var(--accent); border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    color: white; font-family: var(--font-display); font-weight: 700; font-size: 16px;
-  }
-  .logo-text { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: white; }
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeInUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideInLeft { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+@keyframes checkPop { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
 
-  .left-body { position: relative; z-index: 1; }
-  .left-body h2 { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: white; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 14px; }
-  .left-body h2 em { font-style: normal; color: var(--teal); }
-  .left-body p { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.7; max-width: 340px; margin-bottom: 36px; }
+.page-wrap {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+}
 
-  .steps { display: flex; flex-direction: column; gap: 0; }
-  .step { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; position: relative; }
-  .step + .step::before {
-    content: ''; position: absolute; top: 0; left: 15px;
-    width: 1px; height: 16px; background: rgba(255,255,255,0.1);
-  }
-  .step-num {
-    width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); flex-shrink: 0;
-  }
-  .step-num.done { background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.3); color: var(--teal); }
-  .step-title { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.8); margin-bottom: 2px; }
-  .step-desc { font-size: 12px; color: rgba(255,255,255,0.4); }
+/* ═══ LEFT PANEL ═══ */
+.left-panel {
+  background: var(--navy); padding: 48px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+  animation: slideInLeft .7s ease both;
+}
+.circle-dec { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,0.05); pointer-events: none; }
+.c1 { width: 420px; height: 420px; top: -120px; right: -120px; }
+.c2 { width: 300px; height: 300px; bottom: 30px; left: -90px; }
+.c3 {
+  width: 60px; height: 60px; top: 40%; left: 60px;
+  background: rgba(14,165,233,0.1); border: none;
+  animation: bounce 3s ease-in-out infinite;
+}
 
-  .left-footer { position: relative; z-index: 1; }
-  .left-footer p { font-size: 12px; color: rgba(255,255,255,0.25); }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 1; }
+.logo-mark {
+  width: 36px; height: 36px; background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  animation: bounce 3s ease-in-out 1s infinite;
+}
+.logo-text { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: white; }
 
-  /* ── RIGHT ── */
-  .right-panel { overflow-y: auto; padding: 48px; display: flex; align-items: flex-start; justify-content: center; }
-  .form-box { width: 100%; max-width: 440px; padding-top: 8px; }
-  .form-box h1 { font-family: var(--font-display); font-size: 26px; font-weight: 600; margin-bottom: 6px; }
-  .form-box .subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; }
-  .form-box .subtitle a { color: var(--accent); text-decoration: none; font-weight: 500; }
-  .form-box .subtitle a:hover { text-decoration: underline; }
+.left-body { position: relative; z-index: 1; animation: fadeInUp .8s ease .2s both; }
+.left-body h2 { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: white; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 14px; }
+.left-body h2 em { font-style: normal; color: var(--teal); }
+.left-body p { color: rgba(255,255,255,0.45); font-size: 14px; line-height: 1.75; max-width: 340px; margin-bottom: 36px; }
 
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .full-width { grid-column: 1 / -1; }
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; position: relative; }
+.step + .step::before { content:''; position:absolute; top:0; left:14px; width:1px; height:14px; background:rgba(255,255,255,0.1); }
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); flex-shrink: 0;
+}
+.step-num.done { background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.3); color: var(--teal); }
+.step-title { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75); margin-bottom: 2px; }
+.step-desc { font-size: 12px; color: rgba(255,255,255,0.35); }
 
-  .form-field { margin-bottom: 0; }
-  .form-field label { display: block; font-size: 13px; font-weight: 500; color: var(--text-mid); margin-bottom: 6px; }
-  .form-field label .req { color: var(--red); margin-left: 2px; }
-  .form-field input, .form-field select {
-    width: 100%; padding: 11px 14px; font-size: 14px; font-family: var(--font-body);
-    border: 1.5px solid var(--border); border-radius: 8px; background: white;
-    color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s;
-    appearance: none;
-  }
-  .form-field input:focus, .form-field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-  .form-field input.error, .form-field select.error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
-  .form-field input.valid { border-color: var(--green); }
-  .field-error { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
-  .field-error.show { display: block; }
-  .field-hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+/* Datetime in left */
+.left-dt {
+  margin-top: 24px; padding: 12px 16px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+}
+.left-dt-row { display: flex; justify-content: space-between; }
+.ldt { font-size: 12px; color: rgba(255,255,255,0.4); }
+.ldt strong { display: block; font-size: 13px; color: rgba(255,255,255,0.75); font-family: var(--font-display); font-weight: 600; }
 
-  .password-wrapper { position: relative; }
-  .password-wrapper input { padding-right: 44px; }
-  .toggle-pw {
-    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 16px;
-    display: flex; align-items: center;
-  }
+.left-footer { position: relative; z-index: 1; }
+.left-footer p { font-size: 12px; color: rgba(255,255,255,0.22); }
 
-  .pw-strength { margin-top: 8px; }
-  .pw-bars { display: flex; gap: 4px; margin-bottom: 4px; }
-  .pw-bar { height: 3px; flex: 1; background: var(--border); border-radius: 4px; transition: background .2s; }
-  .pw-bar.weak { background: var(--red); }
-  .pw-bar.fair { background: var(--amber, #f59e0b); }
-  .pw-bar.strong { background: var(--green); }
-  .pw-label { font-size: 11px; color: var(--text-muted); }
+/* ═══ RIGHT PANEL ═══ */
+.right-panel { overflow-y: auto; padding: 40px 48px; display: flex; align-items: flex-start; justify-content: center; }
+.form-box { width: 100%; max-width: 460px; padding-top: 8px; animation: fadeInUp .7s ease .1s both; }
 
-  .section-divider { grid-column: 1/-1; border: none; border-top: 1px solid var(--border); margin: 8px 0; }
-  .section-label { grid-column: 1/-1; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: -4px; }
+.form-box-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.form-box h1 { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--text); }
+.btn-theme {
+  background: var(--card); border: 1.5px solid var(--border);
+  width: 36px; height: 36px; border-radius: 8px; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  color: var(--text); transition: border-color .15s;
+}
+.btn-theme:hover { border-color: var(--accent); }
 
-  .terms-row { display: flex; align-items: flex-start; gap: 10px; grid-column: 1/-1; margin-top: 4px; }
-  .terms-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; margin-top: 2px; flex-shrink: 0; }
-  .terms-row label { font-size: 13px; color: var(--text-mid); cursor: pointer; line-height: 1.5; }
-  .terms-row a { color: var(--accent); text-decoration: none; }
-  .terms-row a:hover { text-decoration: underline; }
+.form-box .subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+.form-box .subtitle a { color: var(--accent); text-decoration: none; font-weight: 500; }
 
-  .btn-register {
-    width: 100%; padding: 12px; background: var(--accent); color: white; border: none;
-    border-radius: 8px; font-size: 15px; font-weight: 600; font-family: var(--font-body);
-    cursor: pointer; transition: background .15s, transform .1s; grid-column: 1/-1; margin-top: 8px;
-  }
-  .btn-register:hover { background: var(--accent-hover); transform: translateY(-1px); }
-  .btn-register:disabled { background: #93c5fd; cursor: not-allowed; transform: none; }
+/* Form grid */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.full-width { grid-column: 1 / -1; }
 
-  .success-banner {
-    background: var(--green-light); border: 1px solid #6ee7b7;
-    border-radius: 8px; padding: 14px 16px; margin-bottom: 20px;
-    font-size: 13px; color: #065f46; display: none; align-items: center; gap: 10px;
-    grid-column: 1/-1;
-  }
-  .success-banner.show { display: flex; }
+.form-field { display: flex; flex-direction: column; }
+.form-field label { font-size: 13px; font-weight: 500; color: var(--text-mid); margin-bottom: 6px; }
+.form-field label .req { color: var(--red); margin-left: 2px; }
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 11px 14px; font-size: 14px; font-family: var(--font-body);
+  border: 1.5px solid var(--border); border-radius: 8px; background: var(--card);
+  color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s;
+  appearance: none; -webkit-appearance: none;
+}
+.form-field textarea { resize: vertical; min-height: 80px; }
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.form-field input.error,
+.form-field select.error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,68,68,0.1); animation: shake .35s ease; }
+.form-field input.valid { border-color: var(--green); }
+.field-error { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
+.field-error.show { display: block; }
 
-  .login-cta { text-align: center; font-size: 13px; color: var(--text-muted); grid-column: 1/-1; margin-top: 4px; }
-  .login-cta a { color: var(--accent); font-weight: 500; text-decoration: none; }
-  .login-cta a:hover { text-decoration: underline; }
+/* Gender radio */
+.gender-row { display: flex; gap: 16px; margin-top: 2px; }
+.radio-opt { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.radio-opt input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+.radio-opt span { font-size: 13.5px; color: var(--text-mid); }
 
-  @media(max-width: 768px){
-    .page-wrap { grid-template-columns: 1fr; }
-    .left-panel { display: none; }
-    .right-panel { padding: 40px 24px; }
-    .form-grid { grid-template-columns: 1fr; }
-  }
+/* Password */
+.password-wrapper { position: relative; }
+.password-wrapper input { padding-right: 44px; }
+.toggle-pw {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 16px;
+  display: flex; align-items: center;
+}
+
+/* Strength meter */
+.pw-strength { margin-top: 8px; }
+.pw-bars { display: flex; gap: 4px; margin-bottom: 4px; }
+.pw-bar { height: 4px; flex: 1; background: var(--border); border-radius: 4px; transition: background .2s; }
+.pw-bar.weak { background: var(--red); }
+.pw-bar.fair { background: var(--amber); }
+.pw-bar.strong { background: var(--green); }
+.pw-label { font-size: 11px; color: var(--text-muted); }
+
+/* Section dividers */
+.section-divider { grid-column: 1/-1; border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+.section-label {
+  grid-column: 1/-1; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: -4px;
+}
+
+/* Terms */
+.terms-row { display: flex; align-items: flex-start; gap: 10px; grid-column: 1/-1; margin-top: 4px; }
+.terms-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; margin-top: 2px; flex-shrink: 0; }
+.terms-row label { font-size: 13px; color: var(--text-mid); cursor: pointer; line-height: 1.5; }
+.terms-row a { color: var(--accent); text-decoration: none; }
+
+/* Buttons */
+.btn-register {
+  width: 100%; padding: 12px; background: var(--accent); color: white; border: none;
+  border-radius: 8px; font-size: 15px; font-weight: 600; font-family: var(--font-body);
+  cursor: pointer; transition: background .15s, transform .1s, box-shadow .15s;
+  grid-column: 1/-1; margin-top: 8px;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+}
+.btn-register:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37,99,235,0.45); }
+.btn-register:disabled { background: #93c5fd; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-reset {
+  width: 100%; padding: 11px; background: var(--card); color: var(--text-mid);
+  border: 1.5px solid var(--border); border-radius: 8px; font-size: 15px; font-weight: 600;
+  font-family: var(--font-body); cursor: pointer; transition: background .15s, border-color .15s;
+  grid-column: 1/-1; margin-top: 4px;
+}
+.btn-reset:hover { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+
+/* Banners */
+.success-banner {
+  background: var(--green-light); border: 1px solid #6ee7b7;
+  border-radius: 8px; padding: 14px 16px; margin-bottom: 8px;
+  font-size: 13px; color: #065f46; display: none; align-items: center; gap: 10px;
+  grid-column: 1/-1; animation: fadeInUp .3s ease;
+}
+.success-banner.show { display: flex; }
+.success-banner .check-icon { font-size: 20px; animation: checkPop .4s ease; }
+
+.login-cta { text-align: center; font-size: 13px; color: var(--text-muted); grid-column: 1/-1; margin-top: 4px; }
+.login-cta a { color: var(--accent); font-weight: 500; text-decoration: none; }
+
+/* Back to top */
+#backToTop {
+  position: fixed; bottom: 28px; right: 28px; z-index: 500;
+  width: 40px; height: 40px; background: var(--accent); color: white;
+  border: none; border-radius: 50%; cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.4); transition: transform .2s, opacity .3s;
+  opacity: 0; pointer-events: none;
+}
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: scale(1.1); }
+
+@media(max-width: 768px){
+  .page-wrap { grid-template-columns: 1fr; }
+  .left-panel { display: none; }
+  .right-panel { padding: 36px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
 <div class="page-wrap">
+
+  <!-- ═══ LEFT PANEL ═══ -->
   <div class="left-panel">
     <div class="circle-dec c1"></div>
     <div class="circle-dec c2"></div>
+    <div class="circle-dec c3"></div>
 
     <a class="logo" href="index.html">
       <div class="logo-mark">E</div>
@@ -174,29 +260,27 @@
 
     <div class="left-body">
       <h2>Join your<br><em>digital campus</em></h2>
-      <p>Registration takes under a minute. Once you're in, you'll have access to your full academic dashboard — attendance, assignments, exams, and more.</p>
+      <p>Registration takes under a minute. Once verified, you'll have full access to attendance, assignments, exams, and performance analytics.</p>
 
       <div class="steps">
         <div class="step">
           <div class="step-num done">✓</div>
-          <div>
-            <div class="step-title">Create your account</div>
-            <div class="step-desc">Fill in your student details below</div>
-          </div>
+          <div><div class="step-title">Create your account</div><div class="step-desc">Fill in your details below</div></div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <div>
-            <div class="step-title">Verify your email</div>
-            <div class="step-desc">We'll send a confirmation link</div>
-          </div>
+          <div><div class="step-title">Verify your email</div><div class="step-desc">We'll send a confirmation link</div></div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <div>
-            <div class="step-title">Access your dashboard</div>
-            <div class="step-desc">Start managing your coursework</div>
-          </div>
+          <div><div class="step-title">Access your dashboard</div><div class="step-desc">Start managing your coursework</div></div>
+        </div>
+      </div>
+
+      <div class="left-dt">
+        <div class="left-dt-row">
+          <div class="ldt"><strong id="leftDate">—</strong>Date</div>
+          <div class="ldt" style="text-align:right"><strong id="leftTime">—</strong>Time</div>
         </div>
       </div>
     </div>
@@ -206,17 +290,23 @@
     </div>
   </div>
 
+  <!-- ═══ RIGHT PANEL ═══ -->
   <div class="right-panel">
     <div class="form-box">
-      <h1>Create account</h1>
+      <div class="form-box-top">
+        <h1>Create account</h1>
+        <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+      </div>
       <p class="subtitle">Already registered? <a href="first.html">Sign in here</a></p>
 
       <form id="regForm" onsubmit="return registerValidate()">
         <div class="form-grid">
+
           <div class="success-banner" id="successBanner">
-            ✓ Registration successful — redirecting to your dashboard...
+            <span class="check-icon">✓</span> Registration successful — redirecting to dashboard...
           </div>
 
+          <!-- PERSONAL INFO -->
           <div class="section-label">Personal information</div>
 
           <div class="form-field">
@@ -237,6 +327,29 @@
             <div class="field-error" id="emailErr">Enter a valid email address.</div>
           </div>
 
+          <div class="form-field">
+            <label for="dob">Date of birth <span class="req">*</span></label>
+            <input type="date" id="dob">
+            <div class="field-error" id="dobErr">Please enter your date of birth.</div>
+          </div>
+
+          <div class="form-field">
+            <label>Gender <span class="req">*</span></label>
+            <div class="gender-row">
+              <label class="radio-opt"><input type="radio" name="gender" value="male"><span>Male</span></label>
+              <label class="radio-opt"><input type="radio" name="gender" value="female"><span>Female</span></label>
+              <label class="radio-opt"><input type="radio" name="gender" value="other"><span>Other</span></label>
+            </div>
+            <div class="field-error" id="genderErr">Please select your gender.</div>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="address">Address <span class="req">*</span></label>
+            <textarea id="address" placeholder="Door No, Street, City, Tamil Nadu"></textarea>
+            <div class="field-error" id="addressErr">Please enter your address (min. 10 characters).</div>
+          </div>
+
+          <!-- ACADEMIC DETAILS -->
           <hr class="section-divider">
           <div class="section-label">Academic details</div>
 
@@ -265,6 +378,7 @@
             <div class="field-error" id="deptErr">Please select your department.</div>
           </div>
 
+          <!-- SECURITY -->
           <hr class="section-divider">
           <div class="section-label">Security</div>
 
@@ -295,13 +409,16 @@
             <div class="field-error" id="confirmErr">Passwords do not match.</div>
           </div>
 
+          <!-- TERMS -->
           <div class="terms-row">
             <input type="checkbox" id="terms">
             <label for="terms">I agree to EduCore's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
           </div>
           <div class="field-error full-width" id="termsErr">You must accept the terms to register.</div>
 
+          <!-- BUTTONS -->
           <button type="submit" class="btn-register" id="regBtn">Create account</button>
+          <button type="button" class="btn-reset" onclick="resetForm()">Reset form</button>
           <div class="login-cta">Already have an account? <a href="first.html">Sign in</a></div>
         </div>
       </form>
@@ -309,17 +426,52 @@
   </div>
 </div>
 
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
 <script>
+/* ═══ DATE & TIME ═══ */
+function updateDateTime() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+  const timeStr = now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true });
+  const d = document.getElementById('leftDate');
+  const t = document.getElementById('leftTime');
+  if (d) d.textContent = dateStr;
+  if (t) t.textContent = timeStr;
+}
+updateDateTime();
+setInterval(updateDateTime, 1000);
+
+/* ═══ THEME ═══ */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('educore-theme', isDark ? 'light' : 'dark');
+}
+(function(){
+  const saved = localStorage.getItem('educore-theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme','dark');
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = '☀️';
+  }
+})();
+
+/* ═══ TOGGLE PASSWORD ═══ */
 function togglePw(id, btn) {
   const inp = document.getElementById(id);
   if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
   else { inp.type = 'password'; btn.textContent = '👁'; }
 }
 
+/* ═══ PASSWORD STRENGTH ═══ */
 function checkStrength(val) {
   const bars = ['b1','b2','b3','b4'].map(id => document.getElementById(id));
   const label = document.getElementById('pwLabel');
   bars.forEach(b => b.className = 'pw-bar');
+  if (!val) { label.textContent = 'Enter a password'; return; }
 
   let score = 0;
   if (val.length >= 8) score++;
@@ -328,40 +480,59 @@ function checkStrength(val) {
   if (/[^A-Za-z0-9]/.test(val)) score++;
 
   const levels = ['weak','weak','fair','strong','strong'];
-  const labels = ['Too short','Weak','Fair','Strong','Very strong'];
-  if (val.length === 0) { label.textContent = 'Enter a password'; return; }
+  const labels = ['','Too short','Weak — add uppercase & numbers','Fair — add a special character','Strong password ✓','Very strong ✓'];
   for (let i = 0; i < score; i++) bars[i].classList.add(levels[score]);
-  label.textContent = labels[score];
+  label.textContent = labels[score] || 'Enter a password';
 }
 
+/* ═══ RESET FORM ═══ */
+function resetForm() {
+  document.getElementById('regForm').reset();
+  document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.error, .valid').forEach(e => { e.classList.remove('error'); e.classList.remove('valid'); });
+  document.getElementById('pwLabel').textContent = 'Enter a password';
+  ['b1','b2','b3','b4'].forEach(id => { document.getElementById(id).className = 'pw-bar'; });
+  document.getElementById('successBanner').classList.remove('show');
+}
+
+/* ═══ VALIDATION ═══ */
 function registerValidate() {
-  const fields = {
-    firstName: { el: document.getElementById('firstName'), err: 'firstNameErr', check: v => v.trim().length >= 2 },
-    lastName:  { el: document.getElementById('lastName'),  err: 'lastNameErr',  check: v => v.trim().length >= 2 },
-    email:     { el: document.getElementById('email'),     err: 'emailErr',     check: v => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v.trim()) },
-    reg:       { el: document.getElementById('reg'),       err: 'regErr',       check: v => v.trim().length >= 5 },
-    phone:     { el: document.getElementById('phone'),     err: 'phoneErr',     check: v => /^\d{10}$/.test(v.trim()) },
-    dept:      { el: document.getElementById('dept'),      err: 'deptErr',      check: v => v !== '' },
-    password:  { el: document.getElementById('password'),  err: 'passErr',      check: v => /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}$/.test(v) },
-  };
+  const fields = [
+    { id:'firstName', err:'firstNameErr', check: v => v.trim().length >= 2 },
+    { id:'lastName',  err:'lastNameErr',  check: v => v.trim().length >= 2 },
+    { id:'email',     err:'emailErr',     check: v => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v.trim()) },
+    { id:'dob',       err:'dobErr',       check: v => v !== '' },
+    { id:'address',   err:'addressErr',   check: v => v.trim().length >= 10 },
+    { id:'reg',       err:'regErr',       check: v => v.trim().length >= 5 },
+    { id:'phone',     err:'phoneErr',     check: v => /^\d{10}$/.test(v.trim()) },
+    { id:'dept',      err:'deptErr',      check: v => v !== '' },
+    { id:'password',  err:'passErr',      check: v => /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}$/.test(v) },
+  ];
 
   let valid = true;
 
-  Object.values(fields).forEach(f => {
-    f.el.classList.remove('error');
-    document.getElementById(f.err).classList.remove('show');
-  });
-  document.getElementById('confirmErr').classList.remove('show');
-  document.getElementById('termsErr').classList.remove('show');
+  // Clear all errors
+  document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('input, select, textarea').forEach(e => e.classList.remove('error'));
 
-  Object.values(fields).forEach(f => {
-    if (!f.check(f.el.value)) {
-      f.el.classList.add('error');
+  // Check each field
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    if (!f.check(el.value)) {
+      el.classList.add('error');
       document.getElementById(f.err).classList.add('show');
       valid = false;
     }
   });
 
+  // Gender
+  const gender = document.querySelector('input[name="gender"]:checked');
+  if (!gender) {
+    document.getElementById('genderErr').classList.add('show');
+    valid = false;
+  }
+
+  // Password confirm
   const pw = document.getElementById('password').value;
   const cf = document.getElementById('confirm').value;
   if (pw !== cf || cf === '') {
@@ -370,6 +541,7 @@ function registerValidate() {
     valid = false;
   }
 
+  // Terms
   if (!document.getElementById('terms').checked) {
     document.getElementById('termsErr').classList.add('show');
     valid = false;
@@ -390,6 +562,25 @@ function registerValidate() {
 
   return false;
 }
+
+/* ═══ REAL-TIME FIELD VALIDATION ═══ */
+document.getElementById('email').addEventListener('blur', function() {
+  const ok = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(this.value.trim());
+  this.classList.toggle('valid', ok && this.value !== '');
+  this.classList.toggle('error', !ok && this.value !== '');
+});
+document.getElementById('phone').addEventListener('blur', function() {
+  const ok = /^\d{10}$/.test(this.value.trim());
+  this.classList.toggle('valid', ok);
+  this.classList.toggle('error', !ok && this.value !== '');
+});
+
+/* ═══ BACK TO TOP ═══ */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 200) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
 </script>
 </body>
 </html>
