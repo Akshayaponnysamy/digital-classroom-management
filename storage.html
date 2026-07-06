@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment Board &amp; Storage — EduCore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   THEME TOKENS — kept consistent with index.html / first.html / register.html
+═══════════════════════════════════════════════ */
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #1a2e47;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #dbeafe;
+  --teal: #0ea5e9;
+  --teal-light: #e0f7ff;
+  --surface: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-mid: #334155;
+  --text-muted: #64748b;
+  --green: #10b981;
+  --green-light: #d1fae5;
+  --amber: #f59e0b;
+  --amber-light: #fef3c7;
+  --red: #ef4444;
+  --red-light: #fee2e2;
+  --purple: #7c3aed;
+  --purple-light: #ede9fe;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px;
+}
+[data-theme="dark"] {
+  --surface: #0a0f1a;
+  --card: #111827;
+  --border: #1f2937;
+  --text: #f1f5f9;
+  --text-mid: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-light: #1e3a5f;
+  --green-light: #064e3b;
+  --amber-light: #451a03;
+  --red-light: #450a0a;
+  --purple-light: #2e1065;
+  --teal-light: #0c4a6e;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--surface); color: var(--text); font-size: 15px; line-height: 1.6; transition: background .3s, color .3s; }
+
+@keyframes fadeInUp { from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+@keyframes popIn { 0%{transform:scale(.85); opacity:0} 100%{transform:scale(1); opacity:1} }
+@keyframes dashMove { to { background-position: 40px 0, -40px 40px, 0 -40px, 40px 40px; } }
+
+/* ═══ HEADER (semantic <header>: title + logo) ═══ */
+header.site-header {
+  background: var(--navy); padding: 14px 48px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-mark {
+  width: 34px; height: 34px; background: var(--accent); border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center; color: white;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  animation: bounce 3s ease-in-out infinite;
+}
+.brand-text { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: white; }
+.brand-sub { font-size: 11.5px; color: rgba(255,255,255,0.4); margin-left: 8px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.btn-theme {
+  background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.15);
+  width: 34px; height: 34px; border-radius: var(--r-sm); cursor: pointer;
+  font-size: 15px; display: flex; align-items: center; justify-content: center; color: white;
+  transition: border-color .15s;
+}
+.btn-theme:hover { border-color: var(--teal); }
+
+/* ═══ NAV ═══ */
+nav.site-nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 0 24px; height: 54px; flex-wrap: wrap;
+}
+[data-theme="dark"] nav.site-nav { background: rgba(10,15,26,0.92); }
+nav.site-nav a {
+  text-decoration: none; padding: 7px 14px; border-radius: var(--r-sm);
+  font-size: 13.5px; font-weight: 500; color: var(--text-mid);
+  transition: background .15s, color .15s;
+}
+nav.site-nav a:hover { background: var(--accent-light); color: var(--accent); }
+nav.site-nav a.active { background: var(--accent); color: white; }
+
+/* ═══ MAIN / HERO ═══ */
+main { display: block; }
+.hero {
+  background: var(--navy); padding: 56px 48px; text-align: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 100px; padding: 5px 14px; margin-bottom: 18px;
+}
+.hero-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+.hero-eyebrow span { font-size: 12px; color: rgba(255,255,255,0.75); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.hero h1 { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: white; letter-spacing: -0.02em; margin-bottom: 12px; }
+.hero h1 em { font-style: normal; color: var(--teal); }
+.hero p { color: rgba(255,255,255,0.55); font-size: 14.5px; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+.page-body { max-width: 1080px; margin: 0 auto; padding: 56px 48px; }
+section { margin-bottom: 72px; scroll-margin-top: 70px; }
+.section-header { margin-bottom: 32px; }
+.section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.section-title { font-family: var(--font-display); font-size: 25px; font-weight: 600; color: var(--text); }
+.section-sub { font-size: 14px; color: var(--text-muted); margin-top: 8px; max-width: 560px; }
+
+/* ═══ ABOUT (article) ═══ */
+.about-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+}
+.about-card p { font-size: 14.5px; color: var(--text-mid); line-height: 1.75; }
+.about-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.about-list li { font-size: 13.5px; color: var(--text-mid); display: flex; gap: 10px; align-items: flex-start; }
+.about-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+/* ═══ DRAG & DROP BOARD ═══ */
+.board-wrap {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 28px; box-shadow: var(--shadow-sm);
+}
+.board-instructions {
+  font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px;
+  background: var(--accent-light); border-radius: var(--r-md); padding: 12px 16px;
+  display: flex; gap: 10px; align-items: center;
+}
+.tray {
+  display: flex; gap: 14px; flex-wrap: wrap; padding: 18px;
+  background: var(--surface); border: 1.5px dashed var(--border); border-radius: var(--r-md);
+  margin-bottom: 24px; min-height: 90px;
+}
+.card-item {
+  padding: 12px 18px; border-radius: var(--r-md); color: white; font-weight: 600; font-size: 13.5px;
+  font-family: var(--font-display); cursor: grab; user-select: none;
+  box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, opacity .15s;
+}
+.card-item:active { cursor: grabbing; }
+.card-item.dragging { opacity: .4; transform: scale(.95); }
+.card-item.c-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.card-item.c-teal { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+.card-item.c-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+.dropzones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.dropzone {
+  min-height: 150px; border-radius: var(--r-lg); border: 2px dashed var(--border);
+  padding: 16px; background: var(--surface); transition: border-color .15s, background .15s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.dropzone.drag-over { border-color: var(--accent); background: var(--accent-light); }
+.dz-head { display: flex; align-items: center; justify-content: space-between; }
+.dz-title { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-mid); }
+.dz-count { font-size: 11px; font-weight: 700; background: var(--card); border: 1px solid var(--border); border-radius: 100px; padding: 2px 9px; color: var(--text-muted); }
+.dz-empty { font-size: 12.5px; color: var(--text-muted); font-style: italic; }
+
+.board-log {
+  margin-top: 20px; font-size: 12.5px; color: var(--text-muted);
+  border-top: 1px solid var(--border); padding-top: 14px;
+  max-height: 110px; overflow-y: auto;
+}
+.board-log strong { color: var(--text); }
+.log-line { padding: 3px 0; animation: fadeInUp .25s ease; }
+.reset-board {
+  margin-top: 16px; padding: 9px 18px; background: var(--card); color: var(--text-mid);
+  border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: border-color .15s, color .15s;
+}
+.reset-board:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ═══ STORAGE SECTION ═══ */
+.storage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.storage-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 26px; display: flex; flex-direction: column; gap: 14px;
+}
+.storage-card-head { display: flex; align-items: center; gap: 12px; }
+.storage-icon {
+  width: 42px; height: 42px; border-radius: var(--r-md); display: flex; align-items: center;
+  justify-content: center; font-size: 19px; flex-shrink: 0;
+}
+.si-local { background: var(--green-light); }
+.si-session { background: var(--amber-light); }
+.storage-card-head h3 { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text); }
+.storage-card-head span { font-size: 12px; color: var(--text-muted); }
+
+.field-row label { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-mid); margin-bottom: 5px; }
+.field-row input, .field-row select {
+  width: 100%; padding: 9px 12px; font-size: 13.5px; font-family: var(--font-body);
+  border: 1.5px solid var(--border); border-radius: var(--r-sm); background: var(--surface);
+  color: var(--text); outline: none; transition: border-color .15s;
+}
+.field-row input:focus, .field-row select:focus { border-color: var(--accent); }
+.field-row { margin-bottom: 4px; }
+
+.storage-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.btn-save, .btn-retrieve, .btn-clear {
+  flex: 1; padding: 9px 14px; border: none; border-radius: var(--r-sm);
+  font-size: 13px; font-weight: 600; font-family: var(--font-body); cursor: pointer;
+  transition: transform .1s, box-shadow .15s, background .15s; min-width: 100px;
+}
+.btn-save { background: var(--accent); color: white; box-shadow: 0 3px 10px rgba(37,99,235,.35); }
+.btn-save:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-retrieve { background: var(--surface); color: var(--text-mid); border: 1.5px solid var(--border); }
+.btn-retrieve:hover { border-color: var(--accent); color: var(--accent); }
+.btn-clear { background: var(--red-light); color: #991b1b; }
+.btn-clear:hover { background: #fecaca; }
+
+.storage-output {
+  background: var(--surface); border: 1px dashed var(--border); border-radius: var(--r-md);
+  padding: 12px 14px; font-size: 12.5px; color: var(--text-mid); min-height: 42px;
+  font-family: 'Space Grotesk', monospace; white-space: pre-wrap; line-height: 1.6;
+}
+.storage-output.empty { color: var(--text-muted); font-style: italic; }
+.storage-output.filled { animation: popIn .25s ease; }
+
+/* ═══ ASIDE — quick facts panel ═══ */
+aside.info-panel {
+  background: var(--navy); border-radius: var(--r-lg); padding: 26px 30px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.info-item h4 { font-family: var(--font-display); font-size: 13.5px; color: var(--teal); margin-bottom: 6px; }
+.info-item p { font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* ═══ CONTACT / HELP ═══ */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contact-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 26px; }
+.contact-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin-bottom: 14px; color: var(--text); }
+.contact-row { display: flex; gap: 12px; margin-bottom: 12px; font-size: 13.5px; color: var(--text-mid); }
+.contact-row:last-child { margin-bottom: 0; }
+.contact-row b { color: var(--text); font-weight: 600; min-width: 60px; display: inline-block; }
+.faq-item { margin-bottom: 14px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h4 { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.faq-item p { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+/* ═══ FOOTER ═══ */
+footer.site-footer { background: var(--navy); padding: 32px 48px; text-align: center; }
+footer.site-footer p { font-size: 12.5px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
+
+/* ═══ BACK TO TOP ═══ */
+#backToTop {
+  position: fixed; bottom: 28px; right: 28px; z-index: 500;
+  width: 42px; height: 42px; background: var(--accent); color: white;
+  border: none; border-radius: 50%; cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.4);
+  opacity: 0; pointer-events: none; transition: opacity .3s, transform .2s;
+}
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: scale(1.1); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 860px) {
+  header.site-header { padding: 12px 20px; }
+  nav.site-nav { padding: 0 10px; }
+  .hero { padding: 40px 20px; }
+  .hero h1 { font-size: 26px; }
+  .page-body { padding: 40px 20px; }
+  .about-card { grid-template-columns: 1fr; }
+  .dropzones { grid-template-columns: 1fr; }
+  .storage-grid { grid-template-columns: 1fr; }
+  aside.info-panel { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <div class="brand-mark">E</div>
+    <span class="brand-text">EduCore</span>
+    <span class="brand-sub">Assignment Board &amp; Storage Demo</span>
+  </a>
+  <div class="header-right">
+    <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="site-nav">
+  <a href="index.html">Home</a>
+  <a href="#about">About</a>
+  <a href="#features">Features</a>
+  <a href="#storage" class="active">Storage</a>
+  <a href="#contact">Contact</a>
+  <a href="#help">Help</a>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main>
+
+  <!-- HERO -->
+  <section class="hero" style="margin-bottom:0;">
+    <div class="hero-eyebrow"><div class="hero-dot"></div><span>HTML5 Drag &amp; Drop · Web Storage</span></div>
+    <h1>Drag it in. <em>Save it locally.</em></h1>
+    <p>An interactive assignment board built with the native HTML5 Drag and Drop API, paired with Local Storage and Session Storage to keep student data close at hand — permanently or just for the session.</p>
+  </section>
+
+  <div class="page-body">
+
+    <!-- ABOUT (section + article) -->
+    <section id="about">
+      <div class="section-header">
+        <div class="section-eyebrow">About this page</div>
+        <div class="section-title">What this demo covers</div>
+      </div>
+      <div class="about-card">
+        <article aria-label="Page description">
+          <p>This page was built for Assignment 4 to demonstrate two core HTML5 capabilities inside the EduCore platform: <strong>Drag and Drop</strong>, used here to sort assignment cards into status folders, and <strong>Web Storage</strong>, used to remember a student's profile across visits and to hold a short-lived session note that disappears once the tab closes.</p>
+        </article>
+        <ul class="about-list">
+          <li>Drag assignment cards using the native <code>dragstart</code>, <code>dragover</code>, and <code>drop</code> events.</li>
+          <li>Save a student profile permanently with <code>localStorage</code>.</li>
+          <li>Save a temporary session note with <code>sessionStorage</code>.</li>
+          <li>Retrieve and clear stored data with a single click.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURES / DRAG & DROP BOARD -->
+    <section id="features">
+      <div class="section-header">
+        <div class="section-eyebrow">Interactive feature</div>
+        <div class="section-title">Sort your assignments</div>
+        <div class="section-sub">Drag each assignment card from the tray into the folder that matches its status.</div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board-instructions">🖱️ Tip: click and hold a card, drag it over a folder, then release to drop it.</div>
+
+        <!-- DRAG SOURCE -->
+        <div class="tray" id="cardTray" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'tray')">
+          <div class="card-item c-blue" id="card1" draggable="true" ondragstart="handleDragStart(event)">Data Structures — Unit 4</div>
+          <div class="card-item c-teal" id="card2" draggable="true" ondragstart="handleDragStart(event)">Web Development Lab</div>
+          <div class="card-item c-purple" id="card3" draggable="true" ondragstart="handleDragStart(event)">Database Systems Report</div>
+        </div>
+
+        <!-- DROP TARGETS -->
+        <div class="dropzones">
+          <div class="dropzone" id="zonePending" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'Pending Review')" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+            <div class="dz-head"><span class="dz-title">Pending Review</span><span class="dz-count" id="countPending">0</span></div>
+            <div class="dz-empty">Drop a card here</div>
+          </div>
+          <div class="dropzone" id="zoneSubmitted" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'Submitted')" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+            <div class="dz-head"><span class="dz-title">Submitted</span><span class="dz-count" id="countSubmitted">0</span></div>
+            <div class="dz-empty">Drop a card here</div>
+          </div>
+          <div class="dropzone" id="zoneGraded" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'Graded')" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+            <div class="dz-head"><span class="dz-title">Graded</span><span class="dz-count" id="countGraded">0</span></div>
+            <div class="dz-empty">Drop a card here</div>
+          </div>
+        </div>
+
+        <div class="board-log" id="boardLog"><strong>Activity log</strong></div>
+        <button class="reset-board" onclick="resetBoard()">Reset board</button>
+      </div>
+    </section>
+
+    <!-- STORAGE -->
+    <section id="storage">
+      <div class="section-header">
+        <div class="section-eyebrow">Web storage</div>
+        <div class="section-title">Save your data — permanently or for this session</div>
+        <div class="section-sub">Local Storage keeps information until you clear it, even after closing the browser. Session Storage disappears the moment this tab is closed.</div>
+      </div>
+
+      <div class="storage-grid">
+
+        <!-- LOCAL STORAGE CARD -->
+        <div class="storage-card">
+          <div class="storage-card-head">
+            <div class="storage-icon si-local">💾</div>
+            <div><h3>Local Storage</h3><span>Persists across browser sessions</span></div>
+          </div>
+
+          <div class="field-row">
+            <label for="lsName">Student name</label>
+            <input type="text" id="lsName" placeholder="e.g. Arjun Kumar">
+          </div>
+          <div class="field-row">
+            <label for="lsReg">Register number</label>
+            <input type="text" id="lsReg" placeholder="e.g. 21CIT1001">
+          </div>
+          <div class="field-row">
+            <label for="lsSubject">Favourite subject</label>
+            <select id="lsSubject">
+              <option value="">Select a subject</option>
+              <option>Data Structures</option>
+              <option>Web Development</option>
+              <option>Database Systems</option>
+              <option>Computer Networks</option>
+            </select>
+          </div>
+
+          <div class="storage-actions">
+            <button class="btn-save" onclick="saveLocal()">Save permanently</button>
+            <button class="btn-retrieve" onclick="retrieveLocal()">Retrieve</button>
+            <button class="btn-clear" onclick="clearLocal()">Clear</button>
+          </div>
+          <div class="storage-output empty" id="lsOutput">No profile saved yet. Fill the form and click "Save permanently".</div>
+        </div>
+
+        <!-- SESSION STORAGE CARD -->
+        <div class="storage-card">
+          <div class="storage-card-head">
+            <div class="storage-icon si-session">⏱️</div>
+            <div><h3>Session Storage</h3><span>Cleared when this tab is closed</span></div>
+          </div>
+
+          <div class="field-row">
+            <label for="ssNote">Session note</label>
+            <input type="text" id="ssNote" placeholder="e.g. Reviewing Unit 4 before submitting">
+          </div>
+          <div class="field-row">
+            <label for="ssMood">Current focus</label>
+            <select id="ssMood">
+              <option value="">Select what you're working on</option>
+              <option>Attendance check</option>
+              <option>Assignment submission</option>
+              <option>Exam preparation</option>
+              <option>Browsing study material</option>
+            </select>
+          </div>
+
+          <div class="storage-actions">
+            <button class="btn-save" onclick="saveSession()">Save for this session</button>
+            <button class="btn-retrieve" onclick="retrieveSession()">Retrieve</button>
+            <button class="btn-clear" onclick="clearSession()">Clear</button>
+          </div>
+          <div class="storage-output empty" id="ssOutput">No session note saved yet. This clears automatically when the tab closes.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ASIDE — supplementary quick facts -->
+    <aside class="info-panel" aria-label="Storage quick facts">
+      <div class="info-item">
+        <h4>Local Storage</h4>
+        <p>Data has no expiry date and survives browser restarts. Best for profile info you want remembered next time.</p>
+      </div>
+      <div class="info-item">
+        <h4>Session Storage</h4>
+        <p>Data lives only as long as the browser tab stays open. Perfect for short-lived notes during one visit.</p>
+      </div>
+      <div class="info-item">
+        <h4>Drag &amp; Drop API</h4>
+        <p>Built entirely with native <code>dragstart</code>, <code>dragover</code>, and <code>drop</code> events — no external library required.</p>
+      </div>
+    </aside>
+
+    <!-- CONTACT + HELP -->
+    <section id="contact" style="margin-bottom:0;">
+      <div class="section-header">
+        <div class="section-eyebrow">Reach out</div>
+        <div class="section-title">Contact &amp; help</div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Get in touch</h3>
+          <div class="contact-row"><b>Email</b> classroom@cit.ac.in</div>
+          <div class="contact-row"><b>Phone</b> +91 98765 43210</div>
+          <div class="contact-row"><b>Address</b> Coimbatore Institute of Technology, Coimbatore, Tamil Nadu — 641 014</div>
+        </div>
+        <div class="contact-card" id="help">
+          <h3>Help — frequently asked</h3>
+          <div class="faq-item">
+            <h4>Will my profile still be there tomorrow?</h4>
+            <p>Yes — it's saved with Local Storage, so it stays until you press Clear.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What happens to my session note if I close the tab?</h4>
+            <p>It's removed automatically — that's the whole point of Session Storage.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Can I drag a card back to the tray?</h4>
+            <p>Yes — the tray is a drop target too, so you can drag any card back out of a folder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="site-footer">
+  <p>© 2026 EduCore — Digital Classroom Management System · Coimbatore Institute of Technology</p>
+  <p class="dim">Developed by Student, Register No. 23IT721 · classroom@cit.ac.in · +91 98765 43210</p>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+/* ═══════════════════════════════════════════════
+   THEME TOGGLE
+═══════════════════════════════════════════════ */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('educore-theme', isDark ? 'light' : 'dark');
+}
+(function () {
+  const saved = localStorage.getItem('educore-theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeBtn').textContent = '☀️';
+  }
+})();
+
+/* ═══════════════════════════════════════════════
+   DRAG AND DROP
+═══════════════════════════════════════════════ */
+let draggedId = null;
+
+function handleDragStart(e) {
+  draggedId = e.target.id;
+  e.dataTransfer.setData('text/plain', e.target.id);
+  e.target.classList.add('dragging');
+}
+
+function allowDrop(e) {
+  e.preventDefault(); // required to allow a drop
+}
+
+function dragEnter(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('drag-over');
+}
+
+function dragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+
+function handleDrop(e, zoneName) {
+  e.preventDefault();
+  const id = e.dataTransfer.getData('text/plain') || draggedId;
+  const card = document.getElementById(id);
+  if (!card) return;
+
+  document.querySelectorAll('.dropzone').forEach(z => z.classList.remove('drag-over'));
+  card.classList.remove('dragging');
+
+  const target = e.currentTarget;
+  // Remove the "drop a card here" placeholder if this zone has one
+  const placeholder = target.querySelector('.dz-empty');
+
+  if (target.id === 'cardTray') {
+    target.appendChild(card);
+  } else {
+    if (placeholder) placeholder.remove();
+    target.appendChild(card);
+  }
+
+  updateCounts();
+  logActivity(`"${card.textContent}" moved to ${zoneName}.`);
+}
+
+function updateCounts() {
+  const map = [
+    ['zonePending', 'countPending'],
+    ['zoneSubmitted', 'countSubmitted'],
+    ['zoneGraded', 'countGraded'],
+  ];
+  map.forEach(([zoneId, countId]) => {
+    const zone = document.getElementById(zoneId);
+    const cards = zone.querySelectorAll('.card-item').length;
+    document.getElementById(countId).textContent = cards;
+    // restore placeholder if the zone becomes empty again
+    if (cards === 0 && !zone.querySelector('.dz-empty')) {
+      const p = document.createElement('div');
+      p.className = 'dz-empty';
+      p.textContent = 'Drop a card here';
+      zone.appendChild(p);
+    }
+  });
+}
+
+function logActivity(message) {
+  const log = document.getElementById('boardLog');
+  const line = document.createElement('div');
+  line.className = 'log-line';
+  const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  line.textContent = `[${time}] ${message}`;
+  log.appendChild(line);
+  log.scrollTop = log.scrollHeight;
+
+  // also mirror the last action into sessionStorage as a lightweight activity trail
+  sessionStorage.setItem('educore_last_action', message);
+}
+
+function resetBoard() {
+  const tray = document.getElementById('cardTray');
+  ['card1', 'card2', 'card3'].forEach(id => {
+    const card = document.getElementById(id);
+    if (card) tray.appendChild(card);
+  });
+  updateCounts();
+  document.getElementById('boardLog').innerHTML = '<strong>Activity log</strong>';
+  logActivity('Board reset — all cards returned to the tray.');
+}
+
+/* ═══════════════════════════════════════════════
+   LOCAL STORAGE (permanent)
+═══════════════════════════════════════════════ */
+function saveLocal() {
+  const name = document.getElementById('lsName').value.trim();
+  const reg = document.getElementById('lsReg').value.trim();
+  const subject = document.getElementById('lsSubject').value;
+
+  if (!name || !reg || !subject) {
+    showOutput('lsOutput', '⚠️ Please fill in name, register number, and subject before saving.', false);
+    return;
+  }
+
+  const profile = { name, reg, subject, savedAt: new Date().toLocaleString('en-IN') };
+  localStorage.setItem('educore_profile', JSON.stringify(profile));
+  showOutput('lsOutput', `✓ Saved permanently:\nName: ${profile.name}\nReg. No: ${profile.reg}\nSubject: ${profile.subject}\nSaved: ${profile.savedAt}`, true);
+}
+
+function retrieveLocal() {
+  const raw = localStorage.getItem('educore_profile');
+  if (!raw) {
+    showOutput('lsOutput', 'No profile found in Local Storage yet.', false);
+    return;
+  }
+  const p = JSON.parse(raw);
+  showOutput('lsOutput', `Name: ${p.name}\nReg. No: ${p.reg}\nSubject: ${p.subject}\nSaved: ${p.savedAt}`, true);
+}
+
+function clearLocal() {
+  localStorage.removeItem('educore_profile');
+  document.getElementById('lsName').value = '';
+  document.getElementById('lsReg').value = '';
+  document.getElementById('lsSubject').value = '';
+  showOutput('lsOutput', 'Profile cleared from Local Storage.', false);
+}
+
+/* ═══════════════════════════════════════════════
+   SESSION STORAGE (temporary)
+═══════════════════════════════════════════════ */
+function saveSession() {
+  const note = document.getElementById('ssNote').value.trim();
+  const focus = document.getElementById('ssMood').value;
+
+  if (!note || !focus) {
+    showOutput('ssOutput', '⚠️ Please add a note and select your current focus before saving.', false);
+    return;
+  }
+
+  const session = { note, focus, savedAt: new Date().toLocaleTimeString('en-IN') };
+  sessionStorage.setItem('educore_session', JSON.stringify(session));
+  showOutput('ssOutput', `✓ Saved for this session:\nNote: ${session.note}\nFocus: ${session.focus}\nTime: ${session.savedAt}`, true);
+}
+
+function retrieveSession() {
+  const raw = sessionStorage.getItem('educore_session');
+  if (!raw) {
+    showOutput('ssOutput', 'No session note found. It may have expired when the tab was last closed.', false);
+    return;
+  }
+  const s = JSON.parse(raw);
+  showOutput('ssOutput', `Note: ${s.note}\nFocus: ${s.focus}\nTime: ${s.savedAt}`, true);
+}
+
+function clearSession() {
+  sessionStorage.removeItem('educore_session');
+  document.getElementById('ssNote').value = '';
+  document.getElementById('ssMood').value = '';
+  showOutput('ssOutput', 'Session note cleared.', false);
+}
+
+/* Shared helper to render the little output box */
+function showOutput(id, text, filled) {
+  const box = document.getElementById(id);
+  box.textContent = text;
+  box.classList.toggle('empty', !filled);
+  box.classList.remove('filled');
+  void box.offsetWidth; // restart animation
+  box.classList.add('filled');
+}
+
+/* Restore any previously saved profile/session into the form on load */
+window.addEventListener('DOMContentLoaded', () => {
+  const profile = localStorage.getItem('educore_profile');
+  if (profile) {
+    const p = JSON.parse(profile);
+    document.getElementById('lsName').value = p.name || '';
+    document.getElementById('lsReg').value = p.reg || '';
+    document.getElementById('lsSubject').value = p.subject || '';
+  }
+  const session = sessionStorage.getItem('educore_session');
+  if (session) {
+    const s = JSON.parse(session);
+    document.getElementById('ssNote').value = s.note || '';
+    document.getElementById('ssMood').value = s.focus || '';
+  }
+});
+
+/* ═══════════════════════════════════════════════
+   BACK TO TOP
+═══════════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 300) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+</script>
+</body>
+</html>
