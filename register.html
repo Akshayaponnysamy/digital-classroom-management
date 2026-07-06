@@ -311,26 +311,40 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 
           <div class="form-field">
             <label for="firstName">First name <span class="req">*</span></label>
-            <input type="text" id="firstName" placeholder="Arjun" autocomplete="given-name">
+            <input type="text" id="firstName" placeholder="Arjun" autocomplete="given-name" required minlength="2">
             <div class="field-error" id="firstNameErr">First name must be at least 2 characters.</div>
           </div>
 
           <div class="form-field">
             <label for="lastName">Last name <span class="req">*</span></label>
-            <input type="text" id="lastName" placeholder="Kumar" autocomplete="family-name">
+            <input type="text" id="lastName" placeholder="Kumar" autocomplete="family-name" required minlength="2">
             <div class="field-error" id="lastNameErr">Last name must be at least 2 characters.</div>
           </div>
 
           <div class="form-field full-width">
             <label for="email">Email address <span class="req">*</span></label>
-            <input type="email" id="email" placeholder="arjun@gmail.com" autocomplete="email">
+            <input type="email" id="email" placeholder="arjun@gmail.com" autocomplete="email" required>
             <div class="field-error" id="emailErr">Enter a valid email address.</div>
           </div>
 
           <div class="form-field">
             <label for="dob">Date of birth <span class="req">*</span></label>
-            <input type="date" id="dob">
+            <input type="date" id="dob" required>
             <div class="field-error" id="dobErr">Please enter your date of birth.</div>
+          </div>
+
+          <!-- added: Age — number input with min/max -->
+          <div class="form-field">
+            <label for="age">Age <span class="req">*</span></label>
+            <input type="number" id="age" placeholder="e.g. 21" min="16" max="30" step="1" required>
+            <div class="field-error" id="ageErr">Age must be between 16 and 30.</div>
+          </div>
+
+          <!-- added: Preferred time — time input -->
+          <div class="form-field">
+            <label for="prefTime">Preferred appointment time <span class="req">*</span></label>
+            <input type="time" id="prefTime" min="09:00" max="18:00" required>
+            <div class="field-error" id="prefTimeErr">Select a time between 9:00 AM and 6:00 PM.</div>
           </div>
 
           <div class="form-field">
@@ -345,7 +359,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 
           <div class="form-field full-width">
             <label for="address">Address <span class="req">*</span></label>
-            <textarea id="address" placeholder="Door No, Street, City, Tamil Nadu"></textarea>
+            <textarea id="address" placeholder="Door No, Street, City, Tamil Nadu" required minlength="10"></textarea>
             <div class="field-error" id="addressErr">Please enter your address (min. 10 characters).</div>
           </div>
 
@@ -355,19 +369,19 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 
           <div class="form-field">
             <label for="reg">Register number <span class="req">*</span></label>
-            <input type="text" id="reg" placeholder="21CIT1001">
+            <input type="text" id="reg" placeholder="21CIT1001" required minlength="5">
             <div class="field-error" id="regErr">Register number must be at least 5 characters.</div>
           </div>
 
           <div class="form-field">
             <label for="phone">Phone number <span class="req">*</span></label>
-            <input type="tel" id="phone" placeholder="98765 43210" maxlength="10" autocomplete="tel">
+            <input type="tel" id="phone" placeholder="98765 43210" maxlength="10" autocomplete="tel" required pattern="[6-9][0-9]{9}">
             <div class="field-error" id="phoneErr">Enter a valid 10-digit mobile number.</div>
           </div>
 
           <div class="form-field full-width">
             <label for="dept">Department <span class="req">*</span></label>
-            <select id="dept">
+            <select id="dept" required>
               <option value="">Select your department</option>
               <option>Computer Science and Engineering</option>
               <option>Electronics and Communication</option>
@@ -378,6 +392,18 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
             <div class="field-error" id="deptErr">Please select your department.</div>
           </div>
 
+          <!-- added: Skills / interests — checkboxes -->
+          <div class="form-field full-width">
+            <label>Skills / interests <span class="req">*</span></label>
+            <div class="gender-row" style="flex-wrap:wrap;row-gap:10px;">
+              <label class="radio-opt"><input type="checkbox" name="skills" value="embedded"><span>Embedded systems</span></label>
+              <label class="radio-opt"><input type="checkbox" name="skills" value="programming"><span>Programming</span></label>
+              <label class="radio-opt"><input type="checkbox" name="skills" value="communication"><span>Communication skills</span></label>
+              <label class="radio-opt"><input type="checkbox" name="skills" value="aptitude"><span>Placement aptitude</span></label>
+            </div>
+            <div class="field-error" id="skillsErr">Select at least one skill or interest.</div>
+          </div>
+
           <!-- SECURITY -->
           <hr class="section-divider">
           <div class="section-label">Security</div>
@@ -385,7 +411,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
           <div class="form-field full-width">
             <label for="password">Password <span class="req">*</span></label>
             <div class="password-wrapper">
-              <input type="password" id="password" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)">
+              <input type="password" id="password" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)" required pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}">
               <button type="button" class="toggle-pw" onclick="togglePw('password', this)">👁</button>
             </div>
             <div class="pw-strength">
@@ -409,6 +435,19 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
             <div class="field-error" id="confirmErr">Passwords do not match.</div>
           </div>
 
+          <!-- added: Editable comments — contenteditable + spellcheck -->
+          <div class="form-field full-width">
+            <label for="comments">Comments / additional notes</label>
+            <div id="comments"
+                 contenteditable="true"
+                 spellcheck="true"
+                 role="textbox"
+                 aria-multiline="true"
+                 aria-label="Comments or additional notes"
+                 style="min-height:70px;border:1.5px dashed var(--border);border-radius:8px;padding:11px 14px;font-size:14px;color:var(--text);background:var(--surface);"
+                 data-placeholder="Type any additional comments or requests here..."></div>
+          </div>
+
           <!-- TERMS -->
           <div class="terms-row">
             <input type="checkbox" id="terms">
@@ -419,12 +458,20 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
           <!-- BUTTONS -->
           <button type="submit" class="btn-register" id="regBtn">Create account</button>
           <button type="button" class="btn-reset" onclick="resetForm()">Reset form</button>
+          <!-- added: Cancel button -->
+          <button type="button" class="btn-reset" id="cancelBtn" onclick="cancelForm()" style="color:var(--red);border-color:var(--red-light);">Cancel</button>
           <div class="login-cta">Already have an account? <a href="first.html">Sign in</a></div>
         </div>
       </form>
     </div>
   </div>
 </div>
+
+<!-- added: <footer> — copyright, student name, institution, contact -->
+<footer style="background:var(--navy);color:rgba(255,255,255,0.55);padding:24px 48px;text-align:center;font-size:12.5px;">
+  <p>© 2026 EduCore — Digital Classroom Management System · Coimbatore Institute of Technology</p>
+  <p style="margin-top:4px;">Developed by Student, Register No. 23IT721 · classroom@cit.ac.in · +91 98765 43210</p>
+</footer>
 
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 
@@ -495,6 +542,13 @@ function resetForm() {
   document.getElementById('successBanner').classList.remove('show');
 }
 
+/* ═══ CANCEL (added) ═══ */
+function cancelForm() {
+  if (confirm('Discard this registration and return to sign in?')) {
+    window.location.href = 'first.html';
+  }
+}
+
 /* ═══ VALIDATION ═══ */
 function registerValidate() {
   const fields = [
@@ -507,6 +561,8 @@ function registerValidate() {
     { id:'phone',     err:'phoneErr',     check: v => /^\d{10}$/.test(v.trim()) },
     { id:'dept',      err:'deptErr',      check: v => v !== '' },
     { id:'password',  err:'passErr',      check: v => /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}$/.test(v) },
+    { id:'age',       err:'ageErr',       check: v => Number(v) >= 16 && Number(v) <= 30 },
+    { id:'prefTime',  err:'prefTimeErr',  check: v => v !== '' },
   ];
 
   let valid = true;
@@ -538,6 +594,13 @@ function registerValidate() {
   if (pw !== cf || cf === '') {
     document.getElementById('confirm').classList.add('error');
     document.getElementById('confirmErr').classList.add('show');
+    valid = false;
+  }
+
+  // added: Skills / interests — at least one checkbox
+  const skillsChecked = document.querySelectorAll('input[name="skills"]:checked').length > 0;
+  if (!skillsChecked) {
+    document.getElementById('skillsErr').classList.add('show');
     valid = false;
   }
 
