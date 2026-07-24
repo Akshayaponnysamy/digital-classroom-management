@@ -1,0 +1,156 @@
+/* ══════════════════════════════════════════════════════════════
+   EduCore — EXTERNAL STYLESHEET
+   Shared across index.html, first.html, register.html,
+   booking.html and storage.html.
+   Demonstrates: CSS Grid, Flexbox, CSS Transforms, CSS Transitions,
+   Pseudo-elements, CSS Tooltips, Image hover effects, CSS Positioning,
+   Progress bars — as required by the assignment checklist.
+═══════════════════════════════════════════════════════════════ */
+
+/* ---------- Pseudo-element: first line ---------- */
+.section-sub::first-line {
+  font-weight: 600;
+  color: var(--text-mid, #334155);
+}
+
+/* ══════════════ GALLERY — CSS GRID + IMAGE HOVER EFFECTS ══════════════ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.gallery-tile {
+  position: relative;
+  height: 190px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+}
+.gallery-tile::after { /* subtle inner border via pseudo-element */
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+}
+.gallery-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(180deg, rgba(13,27,42,0) 40%, rgba(13,27,42,.75) 100%);
+  color: #fff; font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 600; font-size: 14px;
+  transition: background .3s ease;
+}
+.gallery-overlay i { font-size: 26px; transition: transform .35s ease; }
+
+/* zoom-in effect */
+.gt-zoom { transition: transform .4s ease; }
+.gt-zoom:hover { transform: scale(1.06); }
+
+/* grayscale -> color on hover */
+.gt-gray { filter: grayscale(85%); transition: filter .4s ease; }
+.gt-gray:hover { filter: grayscale(0%); }
+
+/* blur -> sharp on hover */
+.gt-blur > .gallery-overlay { backdrop-filter: blur(2px); }
+.gt-blur { filter: blur(1.5px); transition: filter .35s ease; }
+.gt-blur:hover { filter: blur(0); }
+
+/* overlay darken effect */
+.gt-overlay .gallery-overlay { background: rgba(13,27,42,.15); }
+.gt-overlay:hover .gallery-overlay { background: rgba(13,27,42,.65); }
+.gt-overlay:hover .gallery-overlay i { transform: translateY(-4px) rotate(-8deg); }
+
+/* ══════════════ CSS TRANSFORM DEMO — FLEXBOX ══════════════ */
+.transform-demo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.xform-card {
+  flex: 1 1 200px;
+  min-height: 110px;
+  border-radius: 14px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: 15px;
+  color: var(--text, #0f172a);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, border-color .3s ease;
+}
+.xform-card span { font-family: var(--font-body, 'Inter', sans-serif); font-weight: 400; font-size: 12px; color: var(--text-muted, #64748b); }
+.xform-card:hover { box-shadow: 0 10px 26px rgba(0,0,0,.15); border-color: var(--accent, #2563eb); }
+.xform-translate:hover { transform: translateY(-12px); }
+.xform-rotate:hover { transform: rotate(8deg); }
+.xform-scale:hover { transform: scale(1.12); }
+.xform-skew:hover { transform: skew(-8deg, 2deg); }
+
+/* ══════════════ CSS POSITIONING DEMO ══════════════ */
+.position-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+}
+.pos-box {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid, #334155);
+  min-height: 130px;
+}
+.pos-relative { position: relative; }
+.pos-relative .pos-badge {
+  position: relative;
+  left: 10px; top: 6px;
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--accent-light, #dbeafe);
+  color: var(--accent, #2563eb);
+  font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 100px;
+}
+.pos-parent { position: relative; overflow: hidden; }
+.pos-child {
+  position: absolute; bottom: 10px; right: 10px;
+  background: var(--accent, #2563eb); color: #fff;
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 100px;
+}
+.pos-sticky-demo-wrap { max-height: 130px; overflow-y: auto; padding: 0; }
+.pos-sticky {
+  position: sticky; top: 0;
+  background: var(--navy, #0d1b2a); color: #fff;
+  font-size: 12px; font-weight: 700; padding: 10px; text-align: center;
+  z-index: 2;
+}
+
+/* ══════════════ CSS TOOLTIP (pure CSS, no JS) ══════════════ */
+[data-tooltip] { position: relative; }
+[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px);
+  background: var(--navy, #0d1b2a); color: #fff; font-size: 11px; font-weight: 500;
+  padding: 6px 10px; border-radius: 6px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  z-index: 50;
+}
+[data-tooltip]::after {
+  content: '';
+  position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--navy, #0d1b2a);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+[data-tooltip]:hover::before,
+[data-tooltip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ══════════════ RESPONSIVE — GRID/FLEX SECTIONS ══════════════ */
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .position-demo { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .transform-demo-grid { flex-direction: column; }
+}

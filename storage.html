@@ -6,6 +6,8 @@
 <title>Assignment Board &amp; Storage — EduCore</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
 /* ═══════════════════════════════════════════════
    THEME TOKENS — kept consistent with index.html / first.html / register.html
@@ -56,12 +58,12 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-body); background: var(--surface); color: var(--text); font-size: 15px; line-height: 1.6; transition: background .3s, color .3s; }
+::selection { background: var(--accent); color: #fff; }
 
 @keyframes fadeInUp { from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
 @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
 @keyframes popIn { 0%{transform:scale(.85); opacity:0} 100%{transform:scale(1); opacity:1} }
-@keyframes dashMove { to { background-position: 40px 0, -40px 40px, 0 -40px, 40px 40px; } }
 
 /* ═══ HEADER (semantic <header>: title + logo) ═══ */
 header.site-header {
@@ -188,6 +190,23 @@ section { margin-bottom: 72px; scroll-margin-top: 70px; }
 }
 .reset-board:hover { border-color: var(--accent); color: var(--accent); }
 
+/* ═══ GALLERY (Gallery nav item — CSS Grid + image hover effects) ═══ */
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gallery-tile { position: relative; height: 150px; border-radius: 14px; overflow: hidden; cursor: pointer; box-shadow: var(--shadow-sm); }
+.gallery-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: linear-gradient(180deg, rgba(13,27,42,0) 45%, rgba(13,27,42,.8) 100%);
+  color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 12.5px;
+}
+.gallery-overlay i { font-size: 20px; }
+.gt-zoom { transition: transform .4s ease; }
+.gt-zoom:hover { transform: scale(1.08); }
+.gt-gray { filter: grayscale(80%); transition: filter .4s ease; }
+.gt-gray:hover { filter: grayscale(0%); }
+.gt-blur { filter: blur(1.4px); transition: filter .35s ease; }
+.gt-blur:hover { filter: blur(0); }
+.gt-overlay:hover { transform: rotate(-1deg) scale(1.03); transition: transform .3s ease; }
+
 /* ═══ STORAGE SECTION ═══ */
 .storage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .storage-card {
@@ -283,6 +302,7 @@ footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
   .storage-grid { grid-template-columns: 1fr; }
   aside.info-panel { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2,1fr); }
 }
 </style>
 </head>
@@ -291,12 +311,12 @@ footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
 <!-- ═══════════════ HEADER ═══════════════ -->
 <header class="site-header">
   <a class="brand" href="index.html">
-    <div class="brand-mark">E</div>
+    <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
     <span class="brand-text">EduCore</span>
-    <span class="brand-sub">Assignment Board &amp; Storage Demo</span>
+    <span class="brand-sub">Assignment Board, Gallery &amp; Storage Demo</span>
   </a>
   <div class="header-right">
-    <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+    <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" data-tooltip="Switch light/dark mode"><i class="fa-solid fa-moon"></i></button>
   </div>
 </header>
 
@@ -305,7 +325,9 @@ footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
   <a href="index.html">Home</a>
   <a href="#about">About</a>
   <a href="#features">Features</a>
+  <a href="#gallery">Gallery</a>
   <a href="#storage" class="active">Storage</a>
+  <a href="booking.html">Book Session</a>
   <a href="#contact">Contact</a>
   <a href="#help">Help</a>
 </nav>
@@ -350,7 +372,7 @@ footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
       </div>
 
       <div class="board-wrap">
-        <div class="board-instructions">🖱️ Tip: click and hold a card, drag it over a folder, then release to drop it.</div>
+        <div class="board-instructions"><i class="fa-solid fa-arrow-pointer"></i>&nbsp; Tip: click and hold a card, drag it over a folder, then release to drop it.</div>
 
         <!-- DRAG SOURCE -->
         <div class="tray" id="cardTray" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'tray')">
@@ -380,6 +402,21 @@ footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
       </div>
     </section>
 
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="section-header">
+        <div class="section-eyebrow">Campus gallery</div>
+        <div class="section-title">Around EduCore</div>
+        <div class="section-sub">Pure-CSS image hover effects: zoom, grayscale, blur, and overlay.</div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-tile gt-zoom" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)"><div class="gallery-overlay"><i class="fa-solid fa-chalkboard-user"></i><span>Classroom</span></div></div>
+        <div class="gallery-tile gt-gray" style="background:linear-gradient(135deg,#065f46,#10b981)"><div class="gallery-overlay"><i class="fa-solid fa-flask"></i><span>Lab</span></div></div>
+        <div class="gallery-tile gt-blur" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)"><div class="gallery-overlay"><i class="fa-solid fa-book"></i><span>Library</span></div></div>
+        <div class="gallery-tile gt-overlay" style="background:linear-gradient(135deg,#b45309,#f59e0b)"><div class="gallery-overlay"><i class="fa-solid fa-trophy"></i><span>Sports Day</span></div></div>
+      </div>
+    </section>
+
     <!-- STORAGE -->
     <section id="storage">
       <div class="section-header">
@@ -393,7 +430,7 @@ footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
         <!-- LOCAL STORAGE CARD -->
         <div class="storage-card">
           <div class="storage-card-head">
-            <div class="storage-icon si-local">💾</div>
+            <div class="storage-icon si-local"><i class="fa-solid fa-floppy-disk"></i></div>
             <div><h3>Local Storage</h3><span>Persists across browser sessions</span></div>
           </div>
 
@@ -427,7 +464,7 @@ footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
         <!-- SESSION STORAGE CARD -->
         <div class="storage-card">
           <div class="storage-card-head">
-            <div class="storage-icon si-session">⏱️</div>
+            <div class="storage-icon si-session"><i class="fa-solid fa-hourglass-half"></i></div>
             <div><h3>Session Storage</h3><span>Cleared when this tab is closed</span></div>
           </div>
 
@@ -513,7 +550,7 @@ footer.site-footer p.dim { color: rgba(255,255,255,0.3); }
   <p class="dim">Developed by Student, Register No. 23IT721 · classroom@cit.ac.in · +91 98765 43210</p>
 </footer>
 
-<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script>
 /* ═══════════════════════════════════════════════
@@ -523,14 +560,14 @@ function toggleTheme() {
   const html = document.documentElement;
   const isDark = html.getAttribute('data-theme') === 'dark';
   html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  document.getElementById('themeBtn').innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
   localStorage.setItem('educore-theme', isDark ? 'light' : 'dark');
 }
 (function () {
   const saved = localStorage.getItem('educore-theme');
   if (saved === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
-    document.getElementById('themeBtn').textContent = '☀️';
+    document.getElementById('themeBtn').innerHTML = '<i class="fa-solid fa-sun"></i>';
   }
 })();
 
@@ -546,7 +583,7 @@ function handleDragStart(e) {
 }
 
 function allowDrop(e) {
-  e.preventDefault(); // required to allow a drop
+  e.preventDefault();
 }
 
 function dragEnter(e) {
@@ -568,7 +605,6 @@ function handleDrop(e, zoneName) {
   card.classList.remove('dragging');
 
   const target = e.currentTarget;
-  // Remove the "drop a card here" placeholder if this zone has one
   const placeholder = target.querySelector('.dz-empty');
 
   if (target.id === 'cardTray') {
@@ -592,7 +628,6 @@ function updateCounts() {
     const zone = document.getElementById(zoneId);
     const cards = zone.querySelectorAll('.card-item').length;
     document.getElementById(countId).textContent = cards;
-    // restore placeholder if the zone becomes empty again
     if (cards === 0 && !zone.querySelector('.dz-empty')) {
       const p = document.createElement('div');
       p.className = 'dz-empty';
@@ -610,8 +645,6 @@ function logActivity(message) {
   line.textContent = `[${time}] ${message}`;
   log.appendChild(line);
   log.scrollTop = log.scrollHeight;
-
-  // also mirror the last action into sessionStorage as a lightweight activity trail
   sessionStorage.setItem('educore_last_action', message);
 }
 
@@ -696,17 +729,15 @@ function clearSession() {
   showOutput('ssOutput', 'Session note cleared.', false);
 }
 
-/* Shared helper to render the little output box */
 function showOutput(id, text, filled) {
   const box = document.getElementById(id);
   box.textContent = text;
   box.classList.toggle('empty', !filled);
   box.classList.remove('filled');
-  void box.offsetWidth; // restart animation
+  void box.offsetWidth;
   box.classList.add('filled');
 }
 
-/* Restore any previously saved profile/session into the form on load */
 window.addEventListener('DOMContentLoaded', () => {
   const profile = localStorage.getItem('educore_profile');
   if (profile) {

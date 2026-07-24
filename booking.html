@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Session — EduCore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root {
+  --navy: #0d1b2a; --accent: #2563eb; --accent-hover: #1d4ed8; --accent-light: #dbeafe;
+  --teal: #0ea5e9; --surface: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+  --text: #0f172a; --text-mid: #334155; --text-muted: #64748b;
+  --red: #ef4444; --red-light: #fee2e2; --green: #10b981; --green-light: #d1fae5; --amber: #f59e0b;
+  --font-display: 'Space Grotesk', sans-serif; --font-body: 'Inter', sans-serif;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08); --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+}
+[data-theme="dark"] {
+  --surface: #0a0f1a; --card: #111827; --border: #1f2937; --text: #f1f5f9; --text-mid: #cbd5e1; --text-muted: #94a3b8;
+  --accent-light: #1e3a5f; --green-light: #064e3b; --red-light: #450a0a;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--surface); color: var(--text); transition: background .3s, color .3s; }
+::selection { background: var(--accent); color: #fff; }
+
+@keyframes fadeInUp { from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+@keyframes checkPop { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+@keyframes typing { from{width:0} to{width:100%} }
+@keyframes blink { 50%{border-color:transparent} }
+
+nav {
+  position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 64px;
+}
+[data-theme="dark"] nav { background: rgba(10,15,26,0.92); }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-mark { width: 36px; height: 36px; background: var(--accent); border-radius: var(--r-sm); display:flex; align-items:center; justify-content:center; color:#fff; font-family: var(--font-display); font-weight:700; animation: bounce 3s ease-in-out infinite; }
+.nav-logo-text { font-family: var(--font-display); font-weight:600; font-size:17px; color: var(--text); }
+.nav-links { display:flex; gap:2px; }
+.nav-links a { text-decoration:none; padding:7px 13px; border-radius: var(--r-sm); font-size:13.5px; font-weight:500; color: var(--text-mid); transition: background .15s, color .15s; }
+.nav-links a:hover { background: var(--accent-light); color: var(--accent); }
+.nav-links a.active { background: var(--accent); color: #fff; }
+.btn-theme { background: var(--card); border: 1.5px solid var(--border); width:36px; height:36px; border-radius: var(--r-sm); cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; color: var(--text); transition: border-color .15s; }
+.btn-theme:hover { border-color: var(--accent); }
+
+.hero { background: var(--navy); padding: 56px 48px; text-align:center; }
+.hero-eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:100px; padding:5px 14px; margin-bottom:16px; }
+.hero-dot { width:6px; height:6px; background: var(--teal); border-radius:50%; animation: pulse 2s ease-in-out infinite; }
+.hero-eyebrow span { font-size:12px; color:rgba(255,255,255,.75); font-weight:500; text-transform:uppercase; letter-spacing:.04em; }
+.hero h1 { font-family: var(--font-display); font-size:32px; font-weight:700; color:#fff; letter-spacing:-.02em; margin-bottom:10px; }
+.hero h1 em { font-style:normal; color: var(--teal); }
+.hero-tag { display:inline-block; overflow:hidden; white-space:nowrap; border-right:3px solid var(--teal); font-family: var(--font-display); font-size:14px; color:rgba(255,255,255,.6); animation: typing 3s steps(46,end) both, blink .7s step-end infinite; }
+
+.page-body { max-width: 1080px; margin: 0 auto; padding: 56px 48px; }
+.layout { display:grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items:start; }
+
+.info-card { background: var(--card); border:1px solid var(--border); border-radius: var(--r-lg); padding:26px; box-shadow: var(--shadow-sm); }
+.info-card h3 { font-family: var(--font-display); font-size:17px; margin-bottom:14px; color: var(--text); }
+.slot-row { display:flex; gap:12px; align-items:flex-start; margin-bottom:16px; }
+.slot-row:last-child { margin-bottom:0; }
+.slot-icon { width:38px; height:38px; border-radius: var(--r-sm); background: var(--accent-light); color: var(--accent); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.slot-row h4 { font-size:13.5px; font-weight:600; color: var(--text); margin-bottom:2px; }
+.slot-row p { font-size:12.5px; color: var(--text-muted); line-height:1.55; }
+
+.form-card { background: var(--card); border:1px solid var(--border); border-radius: var(--r-lg); padding: 30px; box-shadow: var(--shadow-md); animation: fadeInUp .6s ease both; }
+.form-grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+.full-width { grid-column: 1/-1; }
+.form-field { display:flex; flex-direction:column; }
+.form-field label { font-size:13px; font-weight:500; color: var(--text-mid); margin-bottom:6px; }
+.form-field label .req { color: var(--red); margin-left:2px; }
+.form-field input, .form-field select {
+  padding: 11px 14px; font-size:14px; font-family: var(--font-body); border:1.5px solid var(--border);
+  border-radius:8px; background: var(--card); color: var(--text); outline:none; transition: border-color .15s, box-shadow .15s;
+}
+.form-field input:focus, .form-field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.form-field input.error, .form-field select.error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,68,68,.1); animation: shake .35s ease; }
+.field-error { font-size:12px; color: var(--red); margin-top:5px; display:none; }
+.field-error.show { display:block; }
+
+.pref-row { display:flex; gap:14px; flex-wrap:wrap; margin-top:2px; }
+.radio-opt { display:flex; align-items:center; gap:6px; cursor:pointer; }
+.radio-opt input { accent-color: var(--accent); width:15px; height:15px; cursor:pointer; }
+.radio-opt span { font-size:13.5px; color: var(--text-mid); }
+
+.success-banner {
+  background: var(--green-light); border:1px solid #6ee7b7; border-radius:8px; padding:14px 16px;
+  margin-bottom:8px; font-size:13px; color:#065f46; display:none; align-items:center; gap:10px; grid-column:1/-1;
+  animation: fadeInUp .3s ease;
+}
+.success-banner.show { display:flex; }
+.success-banner .check-icon { animation: checkPop .4s ease; }
+
+.btn-row { display:flex; gap:12px; grid-column:1/-1; margin-top:6px; }
+.btn-submit {
+  flex:1; padding:12px; background: var(--accent); color:#fff; border:none; border-radius:8px;
+  font-size:15px; font-weight:600; cursor:pointer; transition: background .15s, transform .1s, box-shadow .15s;
+  box-shadow: 0 4px 14px rgba(37,99,235,.35);
+}
+.btn-submit:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37,99,235,.45); }
+.btn-submit:disabled { background:#93c5fd; cursor:not-allowed; transform:none; box-shadow:none; }
+.btn-reset {
+  padding: 12px 22px; background: var(--surface); color: var(--text-mid); border:1.5px solid var(--border);
+  border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; transition: border-color .15s, color .15s;
+}
+.btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+#backToTop {
+  position: fixed; bottom: 28px; right: 28px; z-index: 500; width: 42px; height: 42px;
+  background: var(--accent); color: #fff; border: none; border-radius: 50%; cursor: pointer;
+  font-size: 18px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.4); opacity: 0; pointer-events: none; transition: opacity .3s, transform .2s;
+}
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: scale(1.1); }
+
+footer { background: var(--navy); padding: 24px 48px; text-align:center; }
+footer p { font-size: 12.5px; color: rgba(255,255,255,0.55); margin-bottom:4px; }
+footer p.dim { color: rgba(255,255,255,0.3); }
+
+@media(max-width: 860px){
+  nav { padding: 0 20px; }
+  .nav-links { display:none; }
+  .hero { padding: 40px 20px; }
+  .page-body { padding: 40px 20px; }
+  .layout { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+    <span class="nav-logo-text">EduCore</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="booking.html" class="active">Book Session</a>
+    <a href="storage.html">Storage</a>
+    <a href="register.html">Registration</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="first.html">Logout</a>
+  </div>
+  <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" data-tooltip="Switch light/dark mode"><i class="fa-solid fa-moon"></i></button>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow"><div class="hero-dot"></div><span>Faculty &amp; Lab Slot Booking</span></div>
+  <h1>Book a <em>session</em> with EduCore</h1>
+  <div class="hero-tag">Faculty consultation · Lab slot · Mentorship — reserved in seconds</div>
+</section>
+
+<div class="page-body">
+  <div class="layout">
+
+    <!-- INFO SIDE -->
+    <div class="info-card">
+      <h3>What you can book</h3>
+      <div class="slot-row">
+        <div class="slot-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div><h4>Faculty consultation</h4><p>One-on-one doubt-clearing sessions with your subject faculty.</p></div>
+      </div>
+      <div class="slot-row">
+        <div class="slot-icon"><i class="fa-solid fa-flask"></i></div>
+        <div><h4>Lab slot</h4><p>Reserve a computer lab or hardware lab bench for project work.</p></div>
+      </div>
+      <div class="slot-row">
+        <div class="slot-icon"><i class="fa-solid fa-user-graduate"></i></div>
+        <div><h4>Mentorship session</h4><p>Career or academic mentoring with an assigned faculty advisor.</p></div>
+      </div>
+      <div class="slot-row">
+        <div class="slot-icon"><i class="fa-solid fa-people-group"></i></div>
+        <div><h4>Group project room</h4><p>Book a discussion room for team assignments and presentations.</p></div>
+      </div>
+    </div>
+
+    <!-- BOOKING FORM -->
+    <div class="form-card">
+      <form id="bookingForm" onsubmit="return bookingValidate()">
+        <div class="form-grid">
+
+          <div class="success-banner" id="successBanner">
+            <span class="check-icon"><i class="fa-solid fa-circle-check"></i></span> Session booked successfully — a confirmation has been sent to your email.
+          </div>
+
+          <div class="form-field">
+            <label for="bName">Full name <span class="req">*</span></label>
+            <input type="text" id="bName" placeholder="Arjun Kumar" required minlength="2">
+            <div class="field-error" id="bNameErr">Please enter your full name (min. 2 characters).</div>
+          </div>
+
+          <div class="form-field">
+            <label for="bEmail">Email address <span class="req">*</span></label>
+            <input type="email" id="bEmail" placeholder="arjun@gmail.com" required>
+            <div class="field-error" id="bEmailErr">Enter a valid email address.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="bPhone">Phone number <span class="req">*</span></label>
+            <input type="tel" id="bPhone" placeholder="98765 43210" maxlength="10" pattern="[6-9][0-9]{9}" required>
+            <div class="field-error" id="bPhoneErr">Enter a valid 10-digit mobile number.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="bDate">Preferred date <span class="req">*</span></label>
+            <input type="date" id="bDate" required>
+            <div class="field-error" id="bDateErr">Please choose a valid upcoming date.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="bTime">Preferred time <span class="req">*</span></label>
+            <input type="time" id="bTime" min="09:00" max="18:00" required>
+            <div class="field-error" id="bTimeErr">Select a time between 9:00 AM and 6:00 PM.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="bGuests">Number of participants <span class="req">*</span></label>
+            <input type="number" id="bGuests" placeholder="e.g. 1" min="1" max="30" required>
+            <div class="field-error" id="bGuestsErr">Enter a number between 1 and 30.</div>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="bType">Session type <span class="req">*</span></label>
+            <select id="bType" required>
+              <option value="">Select a session type</option>
+              <option>Faculty consultation</option>
+              <option>Lab slot</option>
+              <option>Mentorship session</option>
+              <option>Group project room</option>
+            </select>
+            <div class="field-error" id="bTypeErr">Please select a session type.</div>
+          </div>
+
+          <div class="form-field full-width">
+            <label>Seating / mode preference <span class="req">*</span></label>
+            <div class="pref-row">
+              <label class="radio-opt"><input type="radio" name="bPref" value="in-person"><span>In-person</span></label>
+              <label class="radio-opt"><input type="radio" name="bPref" value="online"><span>Online</span></label>
+              <label class="radio-opt"><input type="radio" name="bPref" value="hybrid"><span>Hybrid</span></label>
+            </div>
+            <div class="field-error" id="bPrefErr">Please select a mode preference.</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-submit" id="bookBtn">Reserve session</button>
+            <button type="button" class="btn-reset" onclick="resetBooking()">Reset</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 EduCore — Digital Classroom Management System · Coimbatore Institute of Technology</p>
+  <p class="dim">Developed by Student, Register No. 23IT721 · classroom@cit.ac.in · +91 98765 43210</p>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+  localStorage.setItem('educore-theme', isDark ? 'light' : 'dark');
+}
+(function(){
+  const saved = localStorage.getItem('educore-theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme','dark');
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+})();
+
+function bookingValidate() {
+  const fields = [
+    { id:'bName',   err:'bNameErr',   check: v => v.trim().length >= 2 },
+    { id:'bEmail',  err:'bEmailErr',  check: v => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v.trim()) },
+    { id:'bPhone',  err:'bPhoneErr',  check: v => /^[6-9][0-9]{9}$/.test(v.trim()) },
+    { id:'bDate',   err:'bDateErr',   check: v => v !== '' && new Date(v) >= new Date(new Date().toDateString()) },
+    { id:'bTime',   err:'bTimeErr',   check: v => v !== '' && v >= '09:00' && v <= '18:00' },
+    { id:'bGuests', err:'bGuestsErr', check: v => Number(v) >= 1 && Number(v) <= 30 },
+    { id:'bType',   err:'bTypeErr',   check: v => v !== '' },
+  ];
+
+  let valid = true;
+  document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('input, select').forEach(e => e.classList.remove('error'));
+
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    if (!f.check(el.value)) {
+      el.classList.add('error');
+      document.getElementById(f.err).classList.add('show');
+      valid = false;
+    }
+  });
+
+  const pref = document.querySelector('input[name="bPref"]:checked');
+  if (!pref) {
+    document.getElementById('bPrefErr').classList.add('show');
+    valid = false;
+  }
+
+  if (!valid) return false;
+
+  const btn = document.getElementById('bookBtn');
+  btn.textContent = 'Booking…';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    document.getElementById('successBanner').classList.add('show');
+    btn.textContent = 'Reserve session';
+    btn.disabled = false;
+  }, 900);
+
+  return false;
+}
+
+function resetBooking() {
+  document.getElementById('bookingForm').reset();
+  document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.error').forEach(e => e.classList.remove('error'));
+  document.getElementById('successBanner').classList.remove('show');
+}
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 200) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 <title>Sign in — EduCore</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -43,6 +45,7 @@
 }
 
 html, body { min-height: 100vh; font-family: var(--font-body); background: var(--surface); color: var(--text); transition: background .3s, color .3s; }
+::selection { background: var(--accent); color: #fff; }
 
 /* ═══ ANIMATIONS ═══ */
 @keyframes fadeInUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
@@ -91,6 +94,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 .panel-body h2 { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: white; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
 .panel-body h2 em { font-style: normal; color: var(--teal); }
 .panel-body p { color: rgba(255,255,255,0.5); font-size: 14.5px; line-height: 1.75; max-width: 360px; margin-bottom: 40px; }
+.panel-body p::first-letter { font-size: 1.6em; color: var(--teal); font-weight: 700; }
 
 .panel-feature { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .panel-check {
@@ -105,7 +109,9 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 .pstat {
   background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
   border-radius: 10px; padding: 14px 16px;
+  transition: transform .2s;
 }
+.pstat:hover { transform: scale(1.04) rotate(-1deg); }
 .pstat-num { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: white; }
 .pstat-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
 
@@ -124,9 +130,9 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
   background: var(--card); border: 1.5px solid var(--border);
   width: 36px; height: 36px; border-radius: 8px; cursor: pointer;
   font-size: 16px; display: flex; align-items: center; justify-content: center;
-  color: var(--text); transition: border-color .15s;
+  color: var(--text); transition: border-color .15s, transform .3s;
 }
-.btn-theme:hover { border-color: var(--accent); }
+.btn-theme:hover { border-color: var(--accent); transform: rotate(20deg); }
 
 .login-box .subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
 .login-box .subtitle a { color: var(--accent); text-decoration: none; font-weight: 500; }
@@ -166,8 +172,13 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 .check-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
 .check-row span { font-size: 13px; color: var(--text-mid); }
-.forgot-link { font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 500; }
+.forgot-link { font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 500; position: relative; }
 .forgot-link:hover { text-decoration: underline; }
+.forgot-link[data-tip]:hover::after {
+  content: attr(data-tip); position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+  background: var(--navy); color: #fff; font-size: 11px; padding: 6px 10px; border-radius: 6px;
+  white-space: nowrap; box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,.2)); pointer-events: none;
+}
 
 .btn-submit {
   width: 100%; padding: 12px; background: var(--accent); color: white; border: none;
@@ -233,7 +244,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
     <div class="deco d3"></div>
 
     <a class="panel-logo" href="index.html">
-      <div class="panel-logo-mark">E</div>
+      <div class="panel-logo-mark"><i class="fa-solid fa-graduation-cap"></i></div>
       <span class="panel-logo-text">EduCore</span>
     </a>
 
@@ -241,10 +252,10 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
       <h2>Welcome back to<br><em>your classroom</em></h2>
       <p>Access attendance records, assignments, exams, and analytics — all in one secure platform built for CIT students and faculty.</p>
 
-      <div class="panel-feature"><div class="panel-check">✓</div><span>Real-time attendance tracking</span></div>
-      <div class="panel-feature"><div class="panel-check">✓</div><span>Assignment submission and grading</span></div>
-      <div class="panel-feature"><div class="panel-check">✓</div><span>Online examinations and results</span></div>
-      <div class="panel-feature"><div class="panel-check">✓</div><span>Performance analytics and reports</span></div>
+      <div class="panel-feature"><div class="panel-check"><i class="fa-solid fa-check"></i></div><span>Real-time attendance tracking</span></div>
+      <div class="panel-feature"><div class="panel-check"><i class="fa-solid fa-check"></i></div><span>Assignment submission and grading</span></div>
+      <div class="panel-feature"><div class="panel-check"><i class="fa-solid fa-check"></i></div><span>Online examinations and results</span></div>
+      <div class="panel-feature"><div class="panel-check"><i class="fa-solid fa-check"></i></div><span>Performance analytics and reports</span></div>
 
       <div class="panel-stats">
         <div class="pstat"><div class="pstat-num">500</div><div class="pstat-label">Students enrolled</div></div>
@@ -264,7 +275,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
     <div class="login-box">
       <div class="login-box-top">
         <h1>Sign in</h1>
-        <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle dark mode">🌙</button>
+        <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
       </div>
       <p class="subtitle">New to EduCore? <a href="register.html">Create an account</a></p>
 
@@ -274,8 +285,8 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
         <div class="dt-item" style="text-align:right"><strong id="loginTime">—</strong>Time</div>
       </div>
 
-      <div class="success-msg" id="successMsg">✓ Login successful — redirecting to dashboard...</div>
-      <div class="error-msg" id="errorMsg">✗ <span id="errorText">Please check your details and try again.</span></div>
+      <div class="success-msg" id="successMsg"><i class="fa-solid fa-circle-check"></i> Login successful — redirecting to dashboard...</div>
+      <div class="error-msg" id="errorMsg"><i class="fa-solid fa-circle-exclamation"></i> <span id="errorText">Please check your details and try again.</span></div>
 
       <form id="loginForm" onsubmit="return loginValidate()">
         <div class="form-field">
@@ -288,7 +299,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
           <label for="password">Password</label>
           <div class="password-wrapper">
             <input type="password" id="password" placeholder="Your password" autocomplete="current-password" required>
-            <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">👁</button>
+            <button type="button" class="toggle-pw" onclick="togglePassword('password', this)" title="Show/hide password" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);"><i class="fa-solid fa-eye"></i></button>
           </div>
           <div class="field-error" id="passErr">Password must be at least 8 characters with uppercase, lowercase, and a number.</div>
         </div>
@@ -298,7 +309,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
             <input type="checkbox" id="remember">
             <span>Remember me</span>
           </label>
-          <a href="#" class="forgot-link">Forgot password?</a>
+          <a href="#" class="forgot-link" data-tip="An email link will be sent">Forgot password?</a>
         </div>
 
         <button type="submit" class="btn-submit" id="submitBtn">Sign in</button>
@@ -311,7 +322,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 
 </div>
 
-<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script>
 /* ═══ DATE & TIME ═══ */
@@ -330,7 +341,7 @@ function toggleTheme() {
   const html = document.documentElement;
   const isDark = html.getAttribute('data-theme') === 'dark';
   html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  document.getElementById('themeBtn').innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
   localStorage.setItem('educore-theme', isDark ? 'light' : 'dark');
 }
 (function(){
@@ -338,15 +349,15 @@ function toggleTheme() {
   if (saved === 'dark') {
     document.documentElement.setAttribute('data-theme','dark');
     const btn = document.getElementById('themeBtn');
-    if (btn) btn.textContent = '☀️';
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
   }
 })();
 
 /* ═══ TOGGLE PASSWORD ═══ */
 function togglePassword(fieldId, btn) {
   const inp = document.getElementById(fieldId);
-  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
-  else { inp.type = 'password'; btn.textContent = '👁'; }
+  if (inp.type === 'password') { inp.type = 'text'; btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>'; }
+  else { inp.type = 'password'; btn.innerHTML = '<i class="fa-solid fa-eye"></i>'; }
 }
 
 /* ═══ LOGIN VALIDATION ═══ */

@@ -6,6 +6,8 @@
 <title>Register — EduCore</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -43,6 +45,7 @@
 }
 
 html, body { min-height: 100vh; font-family: var(--font-body); background: var(--surface); color: var(--text); transition: background .3s, color .3s; }
+::selection { background: var(--accent); color: #fff; }
 
 /* ═══ ANIMATIONS ═══ */
 @keyframes fadeInUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
@@ -86,6 +89,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 .left-body h2 { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: white; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 14px; }
 .left-body h2 em { font-style: normal; color: var(--teal); }
 .left-body p { color: rgba(255,255,255,0.45); font-size: 14px; line-height: 1.75; max-width: 340px; margin-bottom: 36px; }
+.left-body p::first-letter { font-size: 1.5em; color: var(--teal); font-weight: 700; }
 
 .steps { display: flex; flex-direction: column; gap: 0; }
 .step { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; position: relative; }
@@ -254,7 +258,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
     <div class="circle-dec c3"></div>
 
     <a class="logo" href="index.html">
-      <div class="logo-mark">E</div>
+      <div class="logo-mark"><i class="fa-solid fa-graduation-cap"></i></div>
       <span class="logo-text">EduCore</span>
     </a>
 
@@ -264,7 +268,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
 
       <div class="steps">
         <div class="step">
-          <div class="step-num done">✓</div>
+          <div class="step-num done"><i class="fa-solid fa-check"></i></div>
           <div><div class="step-title">Create your account</div><div class="step-desc">Fill in your details below</div></div>
         </div>
         <div class="step">
@@ -295,7 +299,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
     <div class="form-box">
       <div class="form-box-top">
         <h1>Create account</h1>
-        <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+        <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" data-tooltip="Switch light/dark mode"><i class="fa-solid fa-moon"></i></button>
       </div>
       <p class="subtitle">Already registered? <a href="first.html">Sign in here</a></p>
 
@@ -303,7 +307,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
         <div class="form-grid">
 
           <div class="success-banner" id="successBanner">
-            <span class="check-icon">✓</span> Registration successful — redirecting to dashboard...
+            <span class="check-icon"><i class="fa-solid fa-circle-check"></i></span> Registration successful — redirecting to dashboard...
           </div>
 
           <!-- PERSONAL INFO -->
@@ -333,14 +337,12 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
             <div class="field-error" id="dobErr">Please enter your date of birth.</div>
           </div>
 
-          <!-- added: Age — number input with min/max -->
           <div class="form-field">
             <label for="age">Age <span class="req">*</span></label>
             <input type="number" id="age" placeholder="e.g. 21" min="16" max="30" step="1" required>
             <div class="field-error" id="ageErr">Age must be between 16 and 30.</div>
           </div>
 
-          <!-- added: Preferred time — time input -->
           <div class="form-field">
             <label for="prefTime">Preferred appointment time <span class="req">*</span></label>
             <input type="time" id="prefTime" min="09:00" max="18:00" required>
@@ -392,7 +394,6 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
             <div class="field-error" id="deptErr">Please select your department.</div>
           </div>
 
-          <!-- added: Skills / interests — checkboxes -->
           <div class="form-field full-width">
             <label>Skills / interests <span class="req">*</span></label>
             <div class="gender-row" style="flex-wrap:wrap;row-gap:10px;">
@@ -412,7 +413,7 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
             <label for="password">Password <span class="req">*</span></label>
             <div class="password-wrapper">
               <input type="password" id="password" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)" required pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}">
-              <button type="button" class="toggle-pw" onclick="togglePw('password', this)">👁</button>
+              <button type="button" class="toggle-pw" onclick="togglePw('password', this)"><i class="fa-solid fa-eye"></i></button>
             </div>
             <div class="pw-strength">
               <div class="pw-bars">
@@ -430,12 +431,11 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
             <label for="confirm">Confirm password <span class="req">*</span></label>
             <div class="password-wrapper">
               <input type="password" id="confirm" placeholder="Re-enter your password" autocomplete="new-password">
-              <button type="button" class="toggle-pw" onclick="togglePw('confirm', this)">👁</button>
+              <button type="button" class="toggle-pw" onclick="togglePw('confirm', this)"><i class="fa-solid fa-eye"></i></button>
             </div>
             <div class="field-error" id="confirmErr">Passwords do not match.</div>
           </div>
 
-          <!-- added: Editable comments — contenteditable + spellcheck -->
           <div class="form-field full-width">
             <label for="comments">Comments / additional notes</label>
             <div id="comments"
@@ -458,7 +458,6 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
           <!-- BUTTONS -->
           <button type="submit" class="btn-register" id="regBtn">Create account</button>
           <button type="button" class="btn-reset" onclick="resetForm()">Reset form</button>
-          <!-- added: Cancel button -->
           <button type="button" class="btn-reset" id="cancelBtn" onclick="cancelForm()" style="color:var(--red);border-color:var(--red-light);">Cancel</button>
           <div class="login-cta">Already have an account? <a href="first.html">Sign in</a></div>
         </div>
@@ -467,13 +466,12 @@ html, body { min-height: 100vh; font-family: var(--font-body); background: var(-
   </div>
 </div>
 
-<!-- added: <footer> — copyright, student name, institution, contact -->
 <footer style="background:var(--navy);color:rgba(255,255,255,0.55);padding:24px 48px;text-align:center;font-size:12.5px;">
   <p>© 2026 EduCore — Digital Classroom Management System · Coimbatore Institute of Technology</p>
   <p style="margin-top:4px;">Developed by Student, Register No. 23IT721 · classroom@cit.ac.in · +91 98765 43210</p>
 </footer>
 
-<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script>
 /* ═══ DATE & TIME ═══ */
@@ -494,7 +492,7 @@ function toggleTheme() {
   const html = document.documentElement;
   const isDark = html.getAttribute('data-theme') === 'dark';
   html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  document.getElementById('themeBtn').innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
   localStorage.setItem('educore-theme', isDark ? 'light' : 'dark');
 }
 (function(){
@@ -502,15 +500,15 @@ function toggleTheme() {
   if (saved === 'dark') {
     document.documentElement.setAttribute('data-theme','dark');
     const btn = document.getElementById('themeBtn');
-    if (btn) btn.textContent = '☀️';
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
   }
 })();
 
 /* ═══ TOGGLE PASSWORD ═══ */
 function togglePw(id, btn) {
   const inp = document.getElementById(id);
-  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
-  else { inp.type = 'password'; btn.textContent = '👁'; }
+  if (inp.type === 'password') { inp.type = 'text'; btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>'; }
+  else { inp.type = 'password'; btn.innerHTML = '<i class="fa-solid fa-eye"></i>'; }
 }
 
 /* ═══ PASSWORD STRENGTH ═══ */
@@ -542,7 +540,7 @@ function resetForm() {
   document.getElementById('successBanner').classList.remove('show');
 }
 
-/* ═══ CANCEL (added) ═══ */
+/* ═══ CANCEL ═══ */
 function cancelForm() {
   if (confirm('Discard this registration and return to sign in?')) {
     window.location.href = 'first.html';
@@ -567,11 +565,9 @@ function registerValidate() {
 
   let valid = true;
 
-  // Clear all errors
   document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
   document.querySelectorAll('input, select, textarea').forEach(e => e.classList.remove('error'));
 
-  // Check each field
   fields.forEach(f => {
     const el = document.getElementById(f.id);
     if (!f.check(el.value)) {
@@ -581,14 +577,12 @@ function registerValidate() {
     }
   });
 
-  // Gender
   const gender = document.querySelector('input[name="gender"]:checked');
   if (!gender) {
     document.getElementById('genderErr').classList.add('show');
     valid = false;
   }
 
-  // Password confirm
   const pw = document.getElementById('password').value;
   const cf = document.getElementById('confirm').value;
   if (pw !== cf || cf === '') {
@@ -597,14 +591,12 @@ function registerValidate() {
     valid = false;
   }
 
-  // added: Skills / interests — at least one checkbox
   const skillsChecked = document.querySelectorAll('input[name="skills"]:checked').length > 0;
   if (!skillsChecked) {
     document.getElementById('skillsErr').classList.add('show');
     valid = false;
   }
 
-  // Terms
   if (!document.getElementById('terms').checked) {
     document.getElementById('termsErr').classList.add('show');
     valid = false;

@@ -6,6 +6,8 @@
 <title>EduCore — Digital Classroom Management</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
 /* ═══════════════════════════════════════════════
    CSS CUSTOM PROPERTIES — LIGHT & DARK THEMES
@@ -64,6 +66,7 @@ body {
   line-height: 1.6;
   transition: background .3s, color .3s;
 }
+::selection { background: var(--accent); color: #fff; }
 
 /* ═══════════════ KEYFRAME ANIMATIONS ═══════════════ */
 @keyframes fadeInUp {
@@ -593,19 +596,19 @@ footer {
   </div>
   <div id="notifList">
     <div class="notif-item">
-      <div class="notif-icon ni-blue">📋</div>
+      <div class="notif-icon ni-blue"><i class="fa-solid fa-clipboard-list"></i></div>
       <div class="notif-text"><p>New assignment uploaded — Data Structures Unit 4</p><span>2 hours ago</span></div>
     </div>
     <div class="notif-item">
-      <div class="notif-icon ni-green">✓</div>
+      <div class="notif-icon ni-green"><i class="fa-solid fa-check"></i></div>
       <div class="notif-text"><p>Attendance marked for CSE-A batch</p><span>5 hours ago</span></div>
     </div>
     <div class="notif-item">
-      <div class="notif-icon ni-amber">🔔</div>
+      <div class="notif-icon ni-amber"><i class="fa-solid fa-bell"></i></div>
       <div class="notif-text"><p>Exam scheduled — July 15, 2026</p><span>1 day ago</span></div>
     </div>
     <div class="notif-item">
-      <div class="notif-icon ni-blue">📈</div>
+      <div class="notif-icon ni-blue"><i class="fa-solid fa-chart-line"></i></div>
       <div class="notif-text"><p>Analytics module now in public beta</p><span>2 days ago</span></div>
     </div>
   </div>
@@ -614,7 +617,7 @@ footer {
 <!-- ═══════ HEADER (added: semantic <header> landmark with title, logo, tagline) ═══════ -->
 <header style="background:var(--navy);padding:8px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
   <div style="display:flex;align-items:center;gap:8px;">
-    <div class="nav-logo-mark" style="width:24px;height:24px;font-size:11px;">E</div>
+    <div class="nav-logo-mark" style="width:24px;height:24px;font-size:11px;"><i class="fa-solid fa-graduation-cap"></i></div>
     <span style="font-family:var(--font-display);font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.85);">EduCore — Digital Classroom Management</span>
   </div>
   <span style="font-size:11.5px;color:rgba(255,255,255,0.45);">Coimbatore Institute of Technology · Academic Year 2025–26</span>
@@ -623,7 +626,7 @@ footer {
 <!-- ═══════ NAV ═══════ -->
 <nav>
   <a class="nav-logo" href="index.html">
-    <div class="nav-logo-mark">E</div>
+    <div class="nav-logo-mark"><i class="fa-solid fa-graduation-cap"></i></div>
     <span class="nav-logo-text">EduCore</span>
   </a>
   <div class="nav-links" id="navLinks">
@@ -631,18 +634,19 @@ footer {
     <a href="#dashboard">Dashboard</a>
     <a href="#features">Features</a>
     <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
     <a href="#modules">Reports</a>
     <a href="storage.html">Storage</a>
+    <a href="booking.html">Book Session</a>
     <a href="register.html">Registration</a>
     <a href="#contact">Contact</a>
-    <a href="#contact">Help</a>
     <a href="first.html">Logout</a>
   </div>
   <div class="nav-right">
-    <button class="btn-notif" onclick="toggleNotif()" title="Notifications">
-      🔔<span class="notif-dot" id="notifDot"></span>
+    <button class="btn-notif" onclick="toggleNotif()" data-tooltip="View notifications">
+      <i class="fa-solid fa-bell"></i><span class="notif-dot" id="notifDot"></span>
     </button>
-    <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+    <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" data-tooltip="Switch light/dark mode"><i class="fa-solid fa-moon"></i></button>
     <a href="first.html" class="nav-cta">Sign in</a>
     <button class="hamburger" onclick="toggleMenu()" id="hamburger">
       <span></span><span></span><span></span>
@@ -658,7 +662,7 @@ footer {
     <div class="hero-tagline">Attendance · Assignments · Exams · Analytics</div>
     <!-- added: <article> — self-contained programme overview -->
     <article aria-label="Platform overview">
-      <p>EduCore brings the full academic workflow into one unified platform — built for educators and students at Coimbatore Institute of Technology.</p>
+      <p>EduCore brings the full academic workflow into one unified platform — built for educators and students at Coimbatore Institute of Technology. Our vision is a fully digital, paperless classroom; our mission is to make attendance, assessment, and communication effortless for every department.</p>
     </article>
     <div class="hero-actions">
       <a href="register.html" class="btn-primary">Get started →</a>
@@ -667,17 +671,17 @@ footer {
   </div>
   <div class="hero-visual">
     <div class="mini-card">
-      <div class="mini-icon blue">📊</div>
+      <div class="mini-icon blue"><i class="fa-solid fa-chart-simple"></i></div>
       <div><div class="mini-label">Overall attendance</div><div class="mini-value" id="heroAtt">98.2%</div></div>
       <span class="mini-badge badge-green">↑ 1.4%</span>
     </div>
     <div class="mini-card">
-      <div class="mini-icon teal">📝</div>
+      <div class="mini-icon teal"><i class="fa-solid fa-file-pen"></i></div>
       <div><div class="mini-label">Assignments due</div><div class="mini-value" id="heroAssign">12 pending</div></div>
       <span class="mini-badge badge-blue">Active</span>
     </div>
     <div class="mini-card">
-      <div class="mini-icon green">🎓</div>
+      <div class="mini-icon green"><i class="fa-solid fa-graduation-cap"></i></div>
       <div><div class="mini-label">Next exam</div><div class="mini-value">July 15, 2026</div></div>
       <span class="mini-badge badge-amber" id="heroCountdown">14 days</span>
     </div>
@@ -708,28 +712,28 @@ footer {
     </div>
     <div class="dash-cards">
       <div class="dash-card">
-        <div class="card-icon ci-blue">👥</div>
+        <div class="card-icon ci-blue"><i class="fa-solid fa-users"></i></div>
         <div class="card-label">Total students</div>
         <div class="card-num" data-count="500" id="dc1">0</div>
         <span class="card-badge badge-green">+12 this month</span>
         <div class="card-progress"><div class="progress-label">Enrollment capacity</div><div class="progress-track"><div class="progress-fill pf-green" style="--target-w:83%"></div></div></div>
       </div>
       <div class="dash-card">
-        <div class="card-icon ci-teal">📋</div>
+        <div class="card-icon ci-teal"><i class="fa-solid fa-clipboard-list"></i></div>
         <div class="card-label">Assignments active</div>
         <div class="card-num" data-count="120" id="dc2">0</div>
         <span class="card-badge badge-blue">12 due today</span>
         <div class="card-progress"><div class="progress-label">Submission rate</div><div class="progress-track"><div class="progress-fill pf-teal" style="--target-w:71%"></div></div></div>
       </div>
       <div class="dash-card">
-        <div class="card-icon ci-green">📊</div>
+        <div class="card-icon ci-green"><i class="fa-solid fa-chart-pie"></i></div>
         <div class="card-label">Attendance rate</div>
         <div class="card-num">98%</div>
         <span class="card-badge badge-green">Above 75% target</span>
         <div class="card-progress"><div class="progress-label">Department average</div><div class="progress-track"><div class="progress-fill pf-green" style="--target-w:98%"></div></div></div>
       </div>
       <div class="dash-card">
-        <div class="card-icon ci-amber">🎓</div>
+        <div class="card-icon ci-amber"><i class="fa-solid fa-graduation-cap"></i></div>
         <div class="card-label">Exams scheduled</div>
         <div class="card-num" data-count="15" id="dc3">0</div>
         <span class="card-badge badge-amber">Next: Jul 15</span>
@@ -781,37 +785,37 @@ footer {
     </div>
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon icon-blue">🗓</div>
+        <div class="feature-icon icon-blue"><i class="fa-solid fa-calendar-check"></i></div>
         <h3>Attendance tracking</h3>
         <p>Mark and monitor student attendance in real time. Automated reports flag students below attendance thresholds before it becomes a problem.</p>
         <button class="feature-link" onclick="openModal('attendance')">View details →</button>
       </div>
       <div class="feature-card">
-        <div class="feature-icon icon-teal">📋</div>
+        <div class="feature-icon icon-teal"><i class="fa-solid fa-clipboard-list"></i></div>
         <h3>Assignment management</h3>
         <p>Distribute assignments, set deadlines, and collect submissions digitally. Students receive deadline reminders automatically.</p>
         <button class="feature-link" onclick="openModal('assignments')">View details →</button>
       </div>
       <div class="feature-card">
-        <div class="feature-icon icon-green">📝</div>
+        <div class="feature-icon icon-green"><i class="fa-solid fa-file-signature"></i></div>
         <h3>Online examinations</h3>
         <p>Create and conduct secure online tests with configurable time limits, question banks, and instant result generation.</p>
         <button class="feature-link" onclick="openModal('exams')">View details →</button>
       </div>
       <div class="feature-card">
-        <div class="feature-icon icon-amber">📚</div>
+        <div class="feature-icon icon-amber"><i class="fa-solid fa-book-open"></i></div>
         <h3>Study material sharing</h3>
         <p>Upload lecture notes, videos, and resources organised by subject and semester. Students access materials anytime, anywhere.</p>
         <button class="feature-link" onclick="openModal('materials')">View details →</button>
       </div>
       <div class="feature-card">
-        <div class="feature-icon icon-blue">📈</div>
+        <div class="feature-icon icon-blue"><i class="fa-solid fa-chart-line"></i></div>
         <h3>Performance analytics</h3>
         <p>Visual dashboards show grade trends, attendance patterns, and class performance over time — giving teachers actionable insight.</p>
         <button class="feature-link" onclick="openModal('analytics')">View details →</button>
       </div>
       <div class="feature-card">
-        <div class="feature-icon icon-teal">🔔</div>
+        <div class="feature-icon icon-teal"><i class="fa-solid fa-bell"></i></div>
         <h3>Smart notifications</h3>
         <p>Instant alerts for new submissions, messages from students, and upcoming exam schedules — so nothing slips through the cracks.</p>
         <button class="feature-link" onclick="openModal('notifications')">View details →</button>
@@ -828,7 +832,7 @@ footer {
     </div>
     <div class="services-grid">
       <div class="service-card">
-        <div class="service-icon ci-blue">🗂</div>
+        <div class="service-icon ci-blue"><i class="fa-solid fa-folder-open"></i></div>
         <div>
           <h4>Student Records Management</h4>
           <p>Centralised storage for all student academic records, attendance logs, and performance history across semesters.</p>
@@ -836,7 +840,7 @@ footer {
         </div>
       </div>
       <div class="service-card">
-        <div class="service-icon ci-green">📬</div>
+        <div class="service-icon ci-green"><i class="fa-solid fa-envelope-open-text"></i></div>
         <div>
           <h4>Automated Email Alerts</h4>
           <p>System-generated emails for deadline reminders, low-attendance warnings, and exam notifications sent to students and parents.</p>
@@ -844,7 +848,7 @@ footer {
         </div>
       </div>
       <div class="service-card">
-        <div class="service-icon ci-amber">📤</div>
+        <div class="service-icon ci-amber"><i class="fa-solid fa-file-export"></i></div>
         <div>
           <h4>Report Export</h4>
           <p>Generate and download academic reports in PDF or Excel formats — individual student reports or full batch summaries.</p>
@@ -852,12 +856,67 @@ footer {
         </div>
       </div>
       <div class="service-card">
-        <div class="service-icon ci-teal">🔐</div>
+        <div class="service-icon ci-teal"><i class="fa-solid fa-shield-halved"></i></div>
         <div>
           <h4>Secure Role-Based Access</h4>
           <p>Separate access levels for students, faculty, HODs, and administrators — ensuring data privacy and system integrity.</p>
           <span class="service-tag">Active</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ GALLERY (CSS Grid + image hover effects + transforms) ═══════ -->
+  <section id="gallery" style="margin-bottom:72px;scroll-margin-top:80px">
+    <div class="section-header">
+      <div class="section-eyebrow">Campus gallery</div>
+      <div class="section-title">Life at EduCore</div>
+      <div class="section-sub">Hover any tile — zoom, grayscale, blur and overlay effects are done with pure CSS.</div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-tile gt-zoom" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">
+        <div class="gallery-overlay"><i class="fa-solid fa-chalkboard-user"></i><span>Smart Classroom</span></div>
+      </div>
+      <div class="gallery-tile gt-gray" style="background:linear-gradient(135deg,#065f46,#10b981)">
+        <div class="gallery-overlay"><i class="fa-solid fa-flask"></i><span>Computer Lab</span></div>
+      </div>
+      <div class="gallery-tile gt-blur" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">
+        <div class="gallery-overlay"><i class="fa-solid fa-book"></i><span>Central Library</span></div>
+      </div>
+      <div class="gallery-tile gt-overlay" style="background:linear-gradient(135deg,#b45309,#f59e0b)">
+        <div class="gallery-overlay"><i class="fa-solid fa-microphone"></i><span>Auditorium</span></div>
+      </div>
+      <div class="gallery-tile gt-zoom" style="background:linear-gradient(135deg,#be123c,#fb7185)">
+        <div class="gallery-overlay"><i class="fa-solid fa-trophy"></i><span>Sports Day</span></div>
+      </div>
+      <div class="gallery-tile gt-gray" style="background:linear-gradient(135deg,#0f172a,#334155)">
+        <div class="gallery-overlay"><i class="fa-solid fa-users-line"></i><span>Cultural Fest</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CSS TRANSFORM & POSITIONING DEMO ═══════ -->
+  <section id="transforms" style="margin-bottom:72px;scroll-margin-top:80px">
+    <div class="section-header">
+      <div class="section-eyebrow">CSS techniques</div>
+      <div class="section-title">Transforms &amp; positioning in action</div>
+      <div class="section-sub">translate(), rotate(), scale(), skew() and relative / absolute / fixed / sticky positioning demonstrated on live elements.</div>
+    </div>
+    <div class="transform-demo-grid">
+      <div class="xform-card xform-translate">translate()<span>Hover to shift</span></div>
+      <div class="xform-card xform-rotate">rotate()<span>Hover to spin</span></div>
+      <div class="xform-card xform-scale">scale()<span>Hover to grow</span></div>
+      <div class="xform-card xform-skew">skew()<span>Hover to tilt</span></div>
+    </div>
+    <div class="position-demo">
+      <div class="pos-box pos-relative">relative<span class="pos-badge">shifted 10px</span></div>
+      <div class="pos-box pos-parent">
+        absolute parent
+        <div class="pos-child">absolute</div>
+      </div>
+      <div class="pos-box pos-sticky-demo-wrap">
+        <div class="pos-sticky">sticky (scroll this box)</div>
+        <p style="font-size:12.5px;color:var(--text-muted);padding:10px;">Scroll inside this box — the sticky label stays pinned to the top while this text scrolls beneath it. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur.</p>
       </div>
     </div>
   </section>
@@ -907,8 +966,8 @@ footer {
 
   <!-- added: <aside> — supplementary quick-info panel -->
   <aside style="background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px 24px;margin-bottom:32px;display:flex;align-items:center;gap:14px;">
-    <span style="font-size:22px;">💡</span>
-    <p style="font-size:13.5px;color:var(--text-mid);">Quick tip: Register at the <a href="register.html" style="color:var(--accent);font-weight:600;">Registration</a> page to unlock attendance and exam access before the July 15 semester exams begin.</p>
+    <span style="font-size:22px;"><i class="fa-solid fa-lightbulb"></i></span>
+    <p style="font-size:13.5px;color:var(--text-mid);">Quick tip: Register at the <a href="register.html" style="color:var(--accent);font-weight:600;">Registration</a> page to unlock attendance and exam access before the July 15 semester exams begin. Need a faculty slot? <a href="booking.html" style="color:var(--accent);font-weight:600;">Book a session</a> instead.</p>
   </aside>
 
   <!-- ═══════ CONTACT ═══════ -->
@@ -916,28 +975,29 @@ footer {
     <div class="contact-card">
       <h3>Get in touch</h3>
       <div class="contact-row">
-        <div class="contact-icon">✉️</div>
+        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
         <div><div class="contact-label">Email</div><div class="contact-value">classroom@cit.ac.in</div></div>
       </div>
       <div class="contact-row">
-        <div class="contact-icon">📞</div>
+        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
         <div><div class="contact-label">Phone</div><div class="contact-value">+91 98765 43210</div></div>
       </div>
       <div class="contact-row">
-        <div class="contact-icon">📍</div>
+        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
         <div><div class="contact-label">Address</div><div class="contact-value">Coimbatore Institute of Technology<br>Coimbatore, Tamil Nadu — 641 014</div></div>
       </div>
       <div class="social-links">
-        <a class="social-link" href="https://twitter.com" target="_blank" rel="noopener">🐦 Twitter</a>
-        <a class="social-link" href="https://linkedin.com" target="_blank" rel="noopener">💼 LinkedIn</a>
-        <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener">📷 Instagram</a>
-        <a class="social-link" href="https://youtube.com" target="_blank" rel="noopener">▶ YouTube</a>
+        <a class="social-link" href="https://twitter.com" target="_blank" rel="noopener"><i class="fa-brands fa-twitter"></i> Twitter</a>
+        <a class="social-link" href="https://linkedin.com" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a class="social-link" href="https://youtube.com" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
       </div>
     </div>
     <div class="map-placeholder">
-      <div class="map-icon">🗺</div>
+      <div class="map-icon"><i class="fa-solid fa-map-location-dot"></i></div>
       <div style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.7)">Coimbatore Institute of Technology</div>
       <div style="font-size:13px;">Coimbatore, Tamil Nadu</div>
+      <iframe title="EduCore campus location" src="https://www.google.com/maps?q=Coimbatore%20Institute%20of%20Technology&output=embed" style="border:0;width:100%;height:160px;border-radius:12px;margin-top:8px;" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -957,6 +1017,7 @@ footer {
       <a href="#features">Examinations</a>
       <a href="#modules">Reports</a>
       <a href="storage.html">Storage demo</a>
+      <a href="booking.html">Book a session</a>
     </div>
     <div class="footer-col">
       <h5>Support</h5>
@@ -973,16 +1034,16 @@ footer {
   <div class="footer-bottom">
     <p>© 2026 EduCore — Digital Classroom Management System · Coimbatore Institute of Technology · Developed by Student, 23IT721</p>
     <div class="footer-social-icons">
-      <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter">🐦</a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn">💼</a>
-      <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram">📷</a>
-      <a href="https://youtube.com" target="_blank" rel="noopener" title="YouTube">▶</a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://youtube.com" target="_blank" rel="noopener" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
     </div>
   </div>
 </footer>
 
-<!-- ═══════ BACK TO TOP BUTTON (this element was missing — only its CSS/JS existed before) ═══════ -->
-<button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Back to top" aria-label="Back to top">↑</button>
+<!-- ═══════ BACK TO TOP BUTTON ═══════ -->
+<button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Back to top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 <!-- ═══════ FEATURE MODALS ═══════ -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
@@ -1163,7 +1224,7 @@ function toggleTheme() {
   const html = document.documentElement;
   const isDark = html.getAttribute('data-theme') === 'dark';
   html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  document.getElementById('themeBtn').innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
   localStorage.setItem('educore-theme', isDark ? 'light' : 'dark');
 }
 // Restore saved theme
@@ -1172,7 +1233,7 @@ function toggleTheme() {
   if (saved === 'dark') {
     document.documentElement.setAttribute('data-theme','dark');
     const btn = document.getElementById('themeBtn');
-    if (btn) btn.textContent = '☀️';
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
   }
 })();
 
