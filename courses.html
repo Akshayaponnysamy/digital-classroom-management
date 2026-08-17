@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Events — Interactive E-Course Features — EduCore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ═══════════════════════════════════════════════
+   TOKENS — matches index.html / first.html / register.html / storage.html
+═══════════════════════════════════════════════ */
+:root {
+  --navy: #0d1b2a; --navy-mid: #1a2e47; --accent: #2563eb; --accent-hover: #1d4ed8; --accent-light: #dbeafe;
+  --teal: #0ea5e9; --teal-light: #e0f7ff; --surface: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+  --text: #0f172a; --text-mid: #334155; --text-muted: #64748b;
+  --green: #10b981; --green-light: #d1fae5; --amber: #f59e0b; --amber-light: #fef3c7;
+  --red: #ef4444; --red-light: #fee2e2; --purple: #7c3aed; --purple-light: #ede9fe;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08); --shadow-md: 0 4px 16px rgba(0,0,0,0.08); --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  --font-display: 'Space Grotesk', sans-serif; --font-body: 'Inter', sans-serif;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px;
+}
+[data-theme="dark"] {
+  --surface: #0a0f1a; --card: #111827; --border: #1f2937; --text: #f1f5f9; --text-mid: #cbd5e1; --text-muted: #94a3b8;
+  --accent-light: #1e3a5f; --green-light: #064e3b; --amber-light: #451a03; --red-light: #450a0a;
+  --purple-light: #2e1065; --teal-light: #0c4a6e;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--surface); color: var(--text); font-size: 15px; line-height: 1.6; transition: background .3s, color .3s; }
+::selection { background: var(--accent); color: #fff; }
+
+@keyframes fadeInUp { from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+@keyframes popIn { 0%{transform:scale(.85); opacity:0} 100%{transform:scale(1); opacity:1} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+@keyframes ringPulse { 0%{box-shadow:0 0 0 0 rgba(37,99,235,.4)} 70%{box-shadow:0 0 0 10px rgba(37,99,235,0)} 100%{box-shadow:0 0 0 0 rgba(37,99,235,0)} }
+
+/* ═══ NAV (site-wide, same as other pages) ═══ */
+nav.site-nav {
+  position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border); display:flex; align-items:center; justify-content:space-between;
+  padding: 0 48px; height: 64px;
+}
+[data-theme="dark"] nav.site-nav { background: rgba(10,15,26,0.92); }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-mark { width:36px; height:36px; background: var(--accent); border-radius: var(--r-sm); display:flex; align-items:center; justify-content:center; color:#fff; font-family: var(--font-display); font-weight:700; animation: bounce 3s ease-in-out infinite; }
+.nav-logo-text { font-family: var(--font-display); font-weight:600; font-size:17px; color: var(--text); }
+.nav-links { display:flex; gap:2px; flex-wrap:wrap; }
+.nav-links a { text-decoration:none; padding:7px 12px; border-radius: var(--r-sm); font-size:13px; font-weight:500; color: var(--text-mid); transition: background .15s, color .15s; }
+.nav-links a:hover { background: var(--accent-light); color: var(--accent); }
+.nav-links a.active { background: var(--accent); color:#fff; }
+.btn-theme { background: var(--card); border: 1.5px solid var(--border); width:36px; height:36px; border-radius: var(--r-sm); cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; color: var(--text); transition: border-color .15s; flex-shrink:0; }
+.btn-theme:hover { border-color: var(--accent); }
+
+/* ═══ HERO ═══ */
+.hero { background: var(--navy); padding: 56px 48px; text-align:center; }
+.hero-eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:100px; padding:5px 14px; margin-bottom:16px; }
+.hero-dot { width:6px; height:6px; background: var(--teal); border-radius:50%; animation: pulse 2s ease-in-out infinite; }
+.hero-eyebrow span { font-size:12px; color:rgba(255,255,255,.75); font-weight:500; text-transform:uppercase; letter-spacing:.04em; }
+.hero h1 { font-family: var(--font-display); font-size:32px; font-weight:700; color:#fff; letter-spacing:-.02em; margin-bottom:10px; }
+.hero h1 em { font-style:normal; color: var(--teal); }
+.hero p { color:rgba(255,255,255,.55); font-size:14px; max-width:620px; margin:0 auto; }
+
+/* ═══ SECTION NAV (jump links) ═══ */
+.subnav { position: sticky; top:64px; z-index:150; background: var(--card); border-bottom:1px solid var(--border); display:flex; gap:4px; overflow-x:auto; padding: 10px 48px; }
+.subnav a { flex-shrink:0; text-decoration:none; font-size:12.5px; font-weight:600; color: var(--text-mid); padding:7px 13px; border-radius:100px; border:1.5px solid var(--border); transition: border-color .15s, color .15s, background .15s; }
+.subnav a:hover, .subnav a.active { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+.page-body { max-width: 1180px; margin: 0 auto; padding: 56px 48px; }
+section.feat { margin-bottom: 88px; scroll-margin-top: 128px; }
+.section-header { margin-bottom: 28px; display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.section-eyebrow { font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color: var(--accent); margin-bottom:6px; }
+.section-title { font-family: var(--font-display); font-size:24px; font-weight:600; color: var(--text); }
+.section-sub { font-size:13.5px; color: var(--text-muted); margin-top:6px; max-width:560px; }
+.event-badges { display:flex; gap:6px; flex-wrap:wrap; }
+.event-badge { font-size:10.5px; font-weight:700; letter-spacing:.02em; padding:4px 9px; border-radius:100px; background: var(--navy); color: rgba(255,255,255,.85); font-family: var(--font-display); }
+
+/* ═══════════ 5. SEARCH & FILTER BAR + 1. COURSE CATALOG ═══════════ */
+.filter-bar { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px; background: var(--card); border:1px solid var(--border); border-radius: var(--r-lg); padding:16px; box-shadow: var(--shadow-sm); }
+.search-wrap { position:relative; flex: 2 1 240px; }
+.search-wrap i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color: var(--text-muted); font-size:14px; }
+#courseSearch { width:100%; padding:11px 14px 11px 38px; font-size:14px; border:1.5px solid var(--border); border-radius:8px; background: var(--surface); color: var(--text); outline:none; transition:border-color .15s, box-shadow .15s; }
+#courseSearch:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.filter-bar select { flex:1 1 160px; padding:11px 14px; font-size:14px; font-family: var(--font-body); border:1.5px solid var(--border); border-radius:8px; background: var(--surface); color: var(--text); outline:none; cursor:pointer; }
+.filter-bar select:focus { border-color: var(--accent); }
+.btn-search { padding:11px 20px; background: var(--accent); color:#fff; border:none; border-radius:8px; font-weight:600; font-size:13.5px; cursor:pointer; transition: background .15s, transform .1s; }
+.btn-search:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.filter-status { font-size:12.5px; color: var(--text-muted); margin-bottom:16px; }
+.filter-status b { color: var(--accent); }
+
+.catalog-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
+.course-card { position:relative; background: var(--card); border:1px solid var(--border); border-radius: var(--r-lg); overflow:hidden; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+.course-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.course-card.hidden-card { display:none; }
+.course-thumb { height:120px; display:flex; align-items:center; justify-content:center; font-size:34px; color:#fff; position:relative; }
+.wishlist-btn { position:absolute; top:10px; right:10px; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.9); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:15px; color: var(--text-muted); transition: transform .15s, color .15s; }
+.wishlist-btn:hover { transform: scale(1.1); }
+.wishlist-btn.active { color: var(--amber); animation: popIn .3s ease; }
+.course-diff { position:absolute; bottom:10px; left:10px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:3px 9px; border-radius:100px; background:rgba(255,255,255,.92); color: var(--navy); }
+.course-body { padding:16px; position:relative; }
+.course-cat { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color: var(--accent); margin-bottom:6px; }
+.course-body h3 { font-family: var(--font-display); font-size:15.5px; font-weight:600; color: var(--text); margin-bottom:4px; line-height:1.3; }
+.course-instructor { font-size:12.5px; color: var(--text-muted); margin-bottom:10px; }
+.course-foot { display:flex; align-items:center; justify-content:space-between; }
+.course-price { font-family: var(--font-display); font-size:17px; font-weight:700; color: var(--text); }
+.btn-enroll { padding:8px 16px; background: var(--accent); color:#fff; border:none; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; transition: background .15s, transform .1s; }
+.btn-enroll:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-enroll.enrolled { background: var(--green); cursor:default; }
+.btn-enroll.enrolled:hover { transform:none; }
+
+/* preview overlay — mouseover/mouseout */
+.course-preview { position:absolute; inset:0; background: rgba(13,27,42,.94); color:#fff; padding:16px; display:flex; flex-direction:column; justify-content:center; gap:8px; opacity:0; pointer-events:none; transition: opacity .2s ease; }
+.course-card.preview-active .course-preview { opacity:1; pointer-events:auto; }
+.course-preview h4 { font-family: var(--font-display); font-size:14px; }
+.course-preview p { font-size:12px; color:rgba(255,255,255,.7); line-height:1.55; }
+.course-preview span { font-size:11px; color: var(--teal); font-weight:600; }
+
+.cart-badge-wrap { display:flex; align-items:center; gap:10px; }
+.cart-pill { display:flex; align-items:center; gap:8px; background: var(--navy); color:#fff; padding:8px 16px; border-radius:100px; font-size:13px; font-weight:600; }
+.cart-count { background: var(--accent); width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-family: var(--font-display); transition: transform .2s; }
+.cart-count.bump { animation: ringPulse .5s ease; }
+
+/* ═══════════ 2. VIDEO LECTURE PLAYER ═══════════ */
+.player-card { background: var(--navy); border-radius: var(--r-lg); overflow:hidden; box-shadow: var(--shadow-lg); }
+.player-video-wrap { position:relative; background:#000; }
+#lectureVideo { width:100%; display:block; max-height:420px; background:#000; }
+.player-controls { padding:16px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.btn-playpause { width:44px; height:44px; border-radius:50%; background: var(--accent); color:#fff; border:none; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition: background .15s, transform .1s; }
+.btn-playpause:hover { background: var(--accent-hover); transform: scale(1.06); }
+.progress-wrap { flex:1; min-width:160px; display:flex; align-items:center; gap:10px; }
+.progress-track { flex:1; height:7px; background:rgba(255,255,255,.15); border-radius:10px; cursor:pointer; position:relative; overflow:hidden; }
+.progress-fill { height:100%; width:0%; background: linear-gradient(90deg, var(--teal), var(--accent)); border-radius:10px; transition: width .1s linear; }
+.time-label { font-size:12px; color:rgba(255,255,255,.6); font-family: var(--font-display); min-width:82px; text-align:right; }
+.volume-wrap { display:flex; align-items:center; gap:8px; }
+.volume-wrap i { color:rgba(255,255,255,.7); font-size:14px; }
+#volumeSlider { width:90px; accent-color: var(--teal); cursor:pointer; }
+.player-meta { padding:16px 20px; background: rgba(255,255,255,.04); }
+.player-meta h3 { font-family: var(--font-display); color:#fff; font-size:16px; margin-bottom:4px; }
+.player-meta p { font-size:12.5px; color:rgba(255,255,255,.5); }
+
+/* ═══════════ 3. ENROLLMENT FORM ═══════════ */
+.enroll-card { background: var(--card); border:1px solid var(--border); border-radius: var(--r-lg); padding:30px; box-shadow: var(--shadow-md); max-width:640px; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.full-width { grid-column:1/-1; }
+.form-field { display:flex; flex-direction:column; }
+.form-field label { font-size:13px; font-weight:500; color: var(--text-mid); margin-bottom:6px; }
+.form-field label .req { color: var(--red); margin-left:2px; }
+.form-field input, .form-field select { padding:11px 14px; font-size:14px; font-family: var(--font-body); border:1.5px solid var(--border); border-radius:8px; background: var(--card); color: var(--text); outline:none; transition: border-color .15s, box-shadow .15s; }
+.form-field input:focus, .form-field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.form-field input.error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,68,68,.1); animation: shake .35s ease; }
+.form-field input.valid { border-color: var(--green); }
+.field-error { font-size:12px; color: var(--red); margin-top:5px; display:none; }
+.field-error.show { display:block; }
+.match-hint { font-size:12px; margin-top:5px; display:none; }
+.match-hint.show { display:block; }
+.match-hint.ok { color: var(--green); }
+.match-hint.bad { color: var(--red); }
+.btn-row { display:flex; gap:12px; grid-column:1/-1; margin-top:6px; }
+.btn-submit { flex:1; padding:12px; background: var(--accent); color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer; transition: background .15s, transform .1s; box-shadow: 0 4px 14px rgba(37,99,235,.35); }
+.btn-submit:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-reset { padding:12px 22px; background: var(--surface); color: var(--text-mid); border:1.5px solid var(--border); border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; }
+.btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+.success-banner { background: var(--green-light); border:1px solid #6ee7b7; border-radius:8px; padding:14px 16px; margin-bottom:8px; font-size:13px; color:#065f46; display:none; align-items:center; gap:10px; grid-column:1/-1; animation: fadeInUp .3s ease; }
+.success-banner.show { display:flex; }
+
+/* ═══════════ 4. QUIZ MODULE ═══════════ */
+.quiz-card { background: var(--card); border:1px solid var(--border); border-radius: var(--r-lg); padding:30px; box-shadow: var(--shadow-md); }
+.quiz-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+.quiz-timer { display:flex; align-items:center; gap:8px; background: var(--navy); color:#fff; padding:8px 16px; border-radius:100px; font-family: var(--font-display); font-weight:600; font-size:14px; }
+.quiz-timer.low { background: var(--red); animation: pulse 1s ease-in-out infinite; }
+.btn-start-quiz { padding:9px 18px; background: var(--accent); color:#fff; border:none; border-radius:8px; font-size:13.5px; font-weight:600; cursor:pointer; }
+.btn-start-quiz:hover { background: var(--accent-hover); }
+.quiz-q { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--border); }
+.quiz-q:last-of-type { border-bottom:none; }
+.quiz-q h4 { font-size:14.5px; font-weight:600; color: var(--text); margin-bottom:12px; }
+.quiz-opts { display:flex; flex-direction:column; gap:8px; }
+.quiz-opt { display:flex; align-items:center; gap:10px; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; cursor:pointer; transition: border-color .15s, background .15s; }
+.quiz-opt:hover { border-color: var(--accent); background: var(--accent-light); }
+.quiz-opt input { accent-color: var(--accent); width:15px; height:15px; cursor:pointer; }
+.quiz-opt span { font-size:13.5px; color: var(--text-mid); }
+.quiz-opt.correct-answer { border-color: var(--green); background: var(--green-light); }
+.quiz-opt.wrong-answer { border-color: var(--red); background: var(--red-light); }
+.quiz-opt.disabled-opt { pointer-events:none; opacity:.85; }
+.btn-submit-quiz { padding:12px 26px; background: var(--accent); color:#fff; border:none; border-radius:8px; font-size:14.5px; font-weight:600; cursor:pointer; }
+.btn-submit-quiz:hover { background: var(--accent-hover); }
+.btn-submit-quiz:disabled { background:#93c5fd; cursor:not-allowed; }
+.quiz-result { margin-top:20px; padding:18px 20px; background: var(--accent-light); border-radius: var(--r-md); display:none; align-items:center; gap:14px; }
+.quiz-result.show { display:flex; animation: fadeInUp .3s ease; }
+.quiz-result .qr-score { font-family: var(--font-display); font-size:30px; font-weight:700; color: var(--accent); }
+.quiz-result .qr-text { font-size:13px; color: var(--text-mid); }
+.quiz-locked-msg { font-size:12.5px; color: var(--text-muted); margin-bottom:16px; display:none; }
+.quiz-locked-msg.show { display:block; }
+
+/* ═══════════ 6. DISCUSSION / COMMENTS ═══════════ */
+.discussion-card { background: var(--card); border:1px solid var(--border); border-radius: var(--r-lg); padding:26px; box-shadow: var(--shadow-sm); }
+.comment-form { display:flex; gap:10px; margin-bottom:22px; }
+.comment-form textarea { flex:1; resize:vertical; min-height:56px; padding:11px 14px; font-size:13.5px; font-family: var(--font-body); border:1.5px solid var(--border); border-radius:8px; background: var(--surface); color: var(--text); outline:none; }
+.comment-form textarea:focus { border-color: var(--accent); }
+.btn-post { align-self:flex-end; padding:11px 20px; background: var(--accent); color:#fff; border:none; border-radius:8px; font-weight:600; font-size:13.5px; cursor:pointer; }
+.btn-post:hover { background: var(--accent-hover); }
+.comment-list { display:flex; flex-direction:column; gap:16px; }
+.comment-item { display:flex; gap:12px; }
+.comment-avatar { width:38px; height:38px; border-radius:50%; background: var(--accent-light); color: var(--accent); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0; font-family: var(--font-display); }
+.comment-body { flex:1; }
+.comment-head { display:flex; align-items:center; gap:8px; margin-bottom:3px; }
+.comment-head b { font-size:13.5px; color: var(--text); }
+.comment-head span { font-size:11.5px; color: var(--text-muted); }
+.comment-text { font-size:13.5px; color: var(--text-mid); line-height:1.6; cursor:text; padding:2px 0; border-radius:6px; }
+.comment-text.editing { outline: 1.5px dashed var(--accent); padding:6px 8px; background: var(--accent-light); }
+.comment-actions { display:flex; gap:14px; margin-top:6px; }
+.comment-actions a { font-size:12px; font-weight:600; color: var(--accent); text-decoration:none; cursor:pointer; }
+.comment-actions a:hover { text-decoration:underline; }
+.reply-box { display:none; gap:8px; margin-top:10px; }
+.reply-box.show { display:flex; animation: fadeInUp .2s ease; }
+.reply-box input { flex:1; padding:9px 12px; font-size:13px; border:1.5px solid var(--border); border-radius:8px; background: var(--surface); color: var(--text); outline:none; }
+.reply-box input:focus { border-color: var(--accent); }
+.reply-box button { padding:9px 14px; background: var(--accent); color:#fff; border:none; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; }
+.replies { margin-top:12px; display:flex; flex-direction:column; gap:12px; padding-left:16px; border-left:2px solid var(--border); }
+.edit-hint { font-size:11px; color: var(--text-muted); font-style:italic; }
+
+/* ═══════════ 7. STUDENT DASHBOARD ═══════════ */
+.dash-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:20px; }
+.dash-course { background: var(--card); border:1px solid var(--border); border-radius: var(--r-lg); padding:20px; cursor:pointer; transition: border-color .2s, box-shadow .2s; }
+.dash-course:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+.dash-course-top { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+.dash-icon { width:44px; height:44px; border-radius: var(--r-md); display:flex; align-items:center; justify-content:center; font-size:19px; color:#fff; flex-shrink:0; }
+.dash-course-top h4 { font-family: var(--font-display); font-size:14.5px; color: var(--text); margin-bottom:2px; }
+.dash-course-top span { font-size:12px; color: var(--text-muted); }
+.dash-progress-wrap { position:relative; }
+.dash-progress-label { display:flex; justify-content:space-between; font-size:11.5px; color: var(--text-muted); margin-bottom:6px; }
+.dash-progress-track { height:8px; background: var(--border); border-radius:10px; overflow:hidden; cursor:pointer; position:relative; }
+.dash-progress-fill { height:100%; border-radius:10px; background: var(--accent); transition: width .5s ease; }
+.progress-tooltip { position:absolute; bottom: 100%; left:0; transform: translateY(-8px); background: var(--navy); color:#fff; font-size:11px; font-weight:600; padding:5px 10px; border-radius:6px; white-space:nowrap; opacity:0; pointer-events:none; transition: opacity .15s ease; }
+.progress-tooltip.show { opacity:1; }
+.dash-lectures { max-height:0; overflow:hidden; transition: max-height .35s ease; margin-top:0; }
+.dash-course.expanded .dash-lectures { max-height:260px; margin-top:14px; }
+.lecture-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--border); }
+.lecture-row:first-child { border-top:none; }
+.lecture-row input[type="checkbox"] { width:16px; height:16px; accent-color: var(--green); cursor:pointer; flex-shrink:0; }
+.lecture-row label { font-size:12.5px; color: var(--text-mid); cursor:pointer; flex:1; }
+.lecture-row.done label { color: var(--text-muted); text-decoration: line-through; }
+.expand-hint { font-size:11px; color: var(--accent); font-weight:600; margin-top:10px; display:flex; align-items:center; gap:4px; }
+
+/* ═══ FOOTER ═══ */
+footer { background: var(--navy); padding: 24px 48px; text-align:center; }
+footer p { font-size: 12.5px; color: rgba(255,255,255,0.55); margin-bottom:4px; }
+footer p.dim { color: rgba(255,255,255,0.3); }
+
+#backToTop { position: fixed; bottom: 28px; right: 28px; z-index: 500; width: 42px; height: 42px; background: var(--accent); color: #fff; border: none; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(37,99,235,0.4); opacity: 0; pointer-events: none; transition: opacity .3s, transform .2s; }
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: scale(1.1); }
+
+/* toast for delegated / misc events */
+.toast { position: fixed; bottom: 28px; left: 28px; z-index: 600; background: var(--navy); color:#fff; padding:12px 18px; border-radius:10px; font-size:13px; box-shadow: var(--shadow-lg); display:flex; align-items:center; gap:10px; transform: translateY(20px); opacity:0; pointer-events:none; transition: transform .25s, opacity .25s; }
+.toast.show { transform: translateY(0); opacity:1; }
+.toast i { color: var(--teal); }
+
+@media(max-width: 960px){
+  .catalog-grid { grid-template-columns: repeat(2,1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+}
+@media(max-width: 860px){
+  nav.site-nav { padding: 0 20px; }
+  .nav-links { display:none; }
+  .hero { padding: 40px 20px; }
+  .subnav { padding: 10px 20px; }
+  .page-body { padding: 40px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .catalog-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+    <span class="nav-logo-text">EduCore</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="booking.html">Book Session</a>
+    <a href="storage.html">Storage</a>
+    <a href="courses.html" class="active">Course Events</a>
+    <a href="register.html">Registration</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="first.html">Logout</a>
+  </div>
+  <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow"><div class="hero-dot"></div><span>Online E-Course · Event-Driven UI</span></div>
+  <h1>Interactive <em>Course Events</em></h1>
+  <p>A full JavaScript event-handling showcase for EduCore's e-course experience — catalog, video player, enrollment, quizzes, search, discussion, and a live progress dashboard.</p>
+</section>
+
+<nav class="subnav" id="subnav">
+  <a href="#catalog">1 · Catalog</a>
+  <a href="#player">2 · Video Player</a>
+  <a href="#enroll">3 · Enrollment Form</a>
+  <a href="#quiz">4 · Quiz Module</a>
+  <a href="#catalog">5 · Search &amp; Filter</a>
+  <a href="#discussion">6 · Discussion</a>
+  <a href="#dashboard">7 · Progress Tracker</a>
+</nav>
+
+<div class="page-body">
+
+  <!-- ═════════════ 5. SEARCH & FILTER + 1. CATALOG ═════════════ -->
+  <section class="feat" id="catalog">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Questions 1 &amp; 5</div>
+        <div class="section-title">Course catalog + search &amp; filter</div>
+        <div class="section-sub">Hover a card for a preview, click the star to wishlist it, and enroll to add it to your cart. Filter live as you type or pick a category / difficulty.</div>
+      </div>
+      <div class="cart-badge-wrap">
+        <div class="cart-pill"><i class="fa-solid fa-cart-shopping"></i> Enrolled <span class="cart-count" id="cartCount">0</span></div>
+        <div class="cart-pill" style="background:var(--amber);"><i class="fa-solid fa-star"></i> Wishlist <span class="cart-count" id="wishCount" style="background:rgba(0,0,0,.2);">0</span></div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="courseSearch" placeholder="Search courses (try 'python', 'design'...) — press Enter to search">
+      </div>
+      <select id="filterCategory">
+        <option value="">All categories</option>
+        <option value="Programming">Programming</option>
+        <option value="Design">Design</option>
+        <option value="Data">Data &amp; AI</option>
+        <option value="Business">Business</option>
+      </select>
+      <select id="filterDifficulty">
+        <option value="">All difficulty levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+      <button class="btn-search" id="explicitSearchBtn">Search</button>
+    </div>
+    <div class="filter-status" id="filterStatus">Showing <b id="visibleCount">6</b> of <b>6</b> courses.</div>
+
+    <div class="catalog-grid" id="catalogGrid"><!-- injected by courses.js --></div>
+  </section>
+
+  <!-- ═════════════ 2. VIDEO LECTURE PLAYER ═════════════ -->
+  <section class="feat" id="player">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Question 2</div>
+        <div class="section-title">Video lecture player</div>
+        <div class="section-sub">Custom controls wrapped around the native <code>&lt;video&gt;</code> element.</div>
+      </div>
+      <div class="event-badges">
+        <span class="event-badge">click</span><span class="event-badge">change</span><span class="event-badge">timeupdate</span>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-video-wrap">
+        <video id="lectureVideo" preload="metadata" poster="">
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="player-controls">
+        <button class="btn-playpause" id="playPauseBtn" title="Play/Pause"><i class="fa-solid fa-play" id="playIcon"></i></button>
+        <div class="progress-wrap">
+          <div class="progress-track" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="time-label" id="timeLabel">0:00 / 0:00</span>
+        </div>
+        <div class="volume-wrap">
+          <i class="fa-solid fa-volume-high"></i>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+        </div>
+      </div>
+      <div class="player-meta">
+        <h3>Lecture 04 — Responsive Layout Fundamentals</h3>
+        <p>Click Play/Pause to toggle playback, drag the volume slider, or click anywhere on the progress bar to seek.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 3. ENROLLMENT / REGISTRATION FORM ═════════════ -->
+  <section class="feat" id="enroll">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Question 3</div>
+        <div class="section-title">Course enrollment form</div>
+        <div class="section-sub">Full-form validation on submit, per-field validation on blur, and live confirm-password matching.</div>
+      </div>
+      <div class="event-badges">
+        <span class="event-badge">submit</span><span class="event-badge">blur</span><span class="event-badge">input</span>
+      </div>
+    </div>
+
+    <div class="enroll-card">
+      <form id="enrollForm" novalidate>
+        <div class="form-grid">
+
+          <div class="success-banner" id="enrollSuccess">
+            <span><i class="fa-solid fa-circle-check"></i></span> Enrollment confirmed — check your email for the course access link.
+          </div>
+
+          <div class="form-field full-width">
+            <label for="ecName">Full name <span class="req">*</span></label>
+            <input type="text" id="ecName" placeholder="Arjun Kumar" required minlength="2">
+            <div class="field-error" id="ecNameErr">Enter your full name (min. 2 characters).</div>
+          </div>
+
+          <div class="form-field">
+            <label for="ecEmail">Email address <span class="req">*</span></label>
+            <input type="email" id="ecEmail" placeholder="arjun@gmail.com" required>
+            <div class="field-error" id="ecEmailErr">Enter a valid email address.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="ecCourse">Course selection <span class="req">*</span></label>
+            <select id="ecCourse" required>
+              <option value="">Select a course</option>
+              <option>Python for Beginners</option>
+              <option>UI/UX Design Foundations</option>
+              <option>Data Analytics with SQL</option>
+              <option>Digital Marketing Essentials</option>
+            </select>
+            <div class="field-error" id="ecCourseErr">Please select a course.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="ecPassword">Password <span class="req">*</span></label>
+            <input type="password" id="ecPassword" placeholder="Min. 8 characters" required>
+            <div class="field-error" id="ecPasswordErr">Password must be 8+ characters with uppercase, lowercase, and a number.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="ecConfirm">Confirm password <span class="req">*</span></label>
+            <input type="password" id="ecConfirm" placeholder="Re-enter password" required>
+            <div class="match-hint" id="ecMatchHint">Passwords do not match.</div>
+            <div class="field-error" id="ecConfirmErr">Please confirm your password.</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-submit" id="enrollBtn">Confirm enrollment</button>
+            <button type="button" class="btn-reset" id="enrollResetBtn">Reset</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═════════════ 4. QUIZ / ASSESSMENT MODULE ═════════════ -->
+  <section class="feat" id="quiz">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Question 4</div>
+        <div class="section-title">End-of-module quiz</div>
+        <div class="section-sub">Start the quiz to begin a 60-second timer. Submitting early — or letting time run out — locks in your score.</div>
+      </div>
+      <div class="event-badges">
+        <span class="event-badge">change</span><span class="event-badge">click</span><span class="event-badge">setInterval</span>
+      </div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-head">
+        <div class="quiz-timer" id="quizTimer"><i class="fa-solid fa-clock"></i> <span id="quizTimeLeft">1:00</span></div>
+        <button class="btn-start-quiz" id="startQuizBtn">Start quiz</button>
+      </div>
+      <div class="quiz-locked-msg" id="quizLockedMsg">Click "Start quiz" to unlock the questions and begin the timer.</div>
+
+      <form id="quizForm"><!-- questions injected by courses.js --></form>
+
+      <button class="btn-submit-quiz" id="submitQuizBtn" disabled>Submit quiz</button>
+
+      <div class="quiz-result" id="quizResult">
+        <div class="qr-score" id="qrScore">0/4</div>
+        <div class="qr-text">Correct answers are highlighted in green; incorrect selections are shown in red.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 6. DISCUSSION / COMMENT SECTION ═════════════ -->
+  <section class="feat" id="discussion">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Question 6</div>
+        <div class="section-title">Discussion — Lecture 04</div>
+        <div class="section-sub">Post a question, reply to any comment (even ones added after page load), or double-click your own comment to edit it inline.</div>
+      </div>
+      <div class="event-badges">
+        <span class="event-badge">submit</span><span class="event-badge">click (delegated)</span><span class="event-badge">dblclick</span>
+      </div>
+    </div>
+
+    <div class="discussion-card">
+      <form class="comment-form" id="commentForm">
+        <textarea id="commentInput" placeholder="Ask a question about this lecture..." required></textarea>
+        <button type="submit" class="btn-post">Post</button>
+      </form>
+      <div class="comment-list" id="commentList"><!-- seeded + dynamic comments --></div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 7. STUDENT DASHBOARD / PROGRESS TRACKER ═════════════ -->
+  <section class="feat" id="dashboard">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Question 7</div>
+        <div class="section-title">Your progress dashboard</div>
+        <div class="section-sub">Click a course to expand its lecture list, hover a progress bar for the exact percentage, and check off lectures as you complete them.</div>
+      </div>
+      <div class="event-badges">
+        <span class="event-badge">click</span><span class="event-badge">mouseover</span><span class="event-badge">change</span>
+      </div>
+    </div>
+
+    <div class="dash-grid" id="dashGrid"><!-- injected by courses.js --></div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 EduCore — Digital Classroom Management System · Coimbatore Institute of Technology</p>
+  <p class="dim">Assignment: Design and Implement Interactive Event-Driven Features · Register No. 23IT721</p>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fa-solid fa-circle-info"></i> <span id="toastMsg">Notice</span></div>
+
+<script>
+/* Theme + shared chrome (kept local to this page, same behaviour as the rest of the site) */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+  localStorage.setItem('educore-theme', isDark ? 'light' : 'dark');
+}
+(function(){
+  const saved = localStorage.getItem('educore-theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme','dark');
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+})();
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+});
+</script>
+<script src="courses.js"></script>
+</body>
+</html>

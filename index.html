@@ -560,6 +560,18 @@ footer {
 .modal-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ═══════════════ MOBILE ═══════════════ */
+/* ═══════════════ TABLET (901px – 1024px) ═══════════════ */
+@media(max-width:1024px){
+  .hero { gap: 40px; padding: 64px 32px 0; }
+  .hero h1 { font-size: 38px; }
+  .dash-cards { grid-template-columns: repeat(2,1fr); }
+  .features-grid { grid-template-columns: repeat(2,1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .page-body { padding: 56px 32px; }
+  .gallery-grid { grid-template-columns: repeat(3,1fr); }
+}
+
+/* ═══════════════ TABLET (601px – 900px) ═══════════════ */
 @media(max-width:900px){
   nav { padding: 0 20px; }
   .nav-links { display: none; }
@@ -573,16 +585,28 @@ footer {
   .hero { grid-template-columns: 1fr; padding: 48px 20px 0; }
   .hero h1 { font-size: 34px; }
   .hero-visual { display: none; }
-  .stats-bar { grid-template-columns: repeat(2,1fr); }
+  .stats-bar { grid-template-columns: repeat(3,1fr); }
   .dash-cards { grid-template-columns: repeat(2,1fr); }
-  .features-grid, .services-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: repeat(2,1fr); }
+  .services-grid { grid-template-columns: 1fr; }
   .contact-section { grid-template-columns: 1fr; }
-  .footer-top { grid-template-columns: 1fr; gap: 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
   .footer-bottom { flex-direction: column; gap: 12px; }
   .page-body { padding: 40px 20px; }
   footer { padding: 32px 20px 20px; }
   .notif-panel { right: 16px; width: 290px; }
-  #backToTop { right: 20px; bottom: 20px; }
+  .gallery-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+/* ═══════════════ MOBILE (≤ 600px) ═══════════════ */
+@media(max-width:600px){
+  .hero h1 { font-size: 28px; }
+  .stats-bar { grid-template-columns: repeat(2,1fr); }
+  .dash-cards { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  #backToTop { right: 16px; bottom: 16px; width: 38px; height: 38px; }
 }
 </style>
 </head>
@@ -639,6 +663,7 @@ footer {
     <a href="#feedback">Feedback</a>
     <a href="storage.html">Storage</a>
     <a href="booking.html">Book Session</a>
+    <a href="courses.html">Course Events</a> 
     <a href="register.html">Registration</a>
     <a href="#contact">Contact</a>
     <a href="first.html">Logout</a>
